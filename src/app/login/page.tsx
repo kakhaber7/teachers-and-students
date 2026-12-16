@@ -19,10 +19,10 @@ export default async function LoginPage({ searchParams }: {
       <div className="card">
         <ActionForm action={login} submitLabel={t.form.loginTitle} pendingLabel={t.form.saving}>
           {typeof next === "string" && <input type="hidden" name="next" value={next} />}
-          <Field label={t.form.email}>
+          <Field name="email" label={t.form.email}>
             <input name="email" type="email" className="input" autoComplete="email" />
           </Field>
-          <Field label={t.form.password}>
+          <Field name="password" label={t.form.password}>
             <input name="password" type="password" className="input" autoComplete="current-password" />
           </Field>
         </ActionForm>

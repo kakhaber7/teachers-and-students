@@ -5,13 +5,20 @@ import { getI18n } from "@/lib/i18n";
 import type { Dict } from "@/lib/i18n/en";
 import { MODES, SUBJECTS } from "@/lib/types";
 
-export type FormState = { error?: string; ok?: string };
+export type FormState = {
+  error?: string;
+  ok?: string;
+  /** Error text by field name. */
+  fields?: Record<string, string>;
+};
 export type FormAction = (state: FormState, data: FormData) => Promise<FormState>;
 
 type ErrorKey = keyof Dict["errors"];
 
-export async function fail(key: ErrorKey): Promise<FormState> {
-  return { error: (await getI18n()).t.errors[key] };
+/** Pass `field` when the problem belongs to one field, so it is shown there. */
+export async function fail(key: ErrorKey, field?: string): Promise<FormState> {
+  const { errors } = (await getI18n()).t;
+  return field ? { error: errors.check, fields: { [field]: errors[key] } } : { error: errors[key] };
 }
 
 // Every message below is a key of `errors` in the dictionaries.
@@ -91,10 +98,15 @@ export const classSchema = z
       }
     }),
   })
-  .refine((c) => c.mode === "online" || c.location.length >= 2, "location")
+  .refine((c) => c.mode === "online" || c.location.length >= 2, {
+    error: "location",
+    path: ["location"],
+    // Check this even when other fields are wrong, so all errors are reported together.
+    when: ({ value }) => typeof (value as { location?: unknown }).location === "string",
+  })
   .transform((c) => ({ ...c, location: c.mode === "online" ? "" : c.location }));
 
-/** Validates form data, returning either the values or the first error in the user's language. */
+/** Validates form data, returning either the values or one error per field in the user's language. */
 export async function parseForm<S extends z.ZodType>(
   schema: S,
   data: FormData,
@@ -102,6 +114,9 @@ export async function parseForm<S extends z.ZodType>(
   const result = schema.safeParse(Object.fromEntries(data));
   if (result.success) return { values: result.data };
   const { errors } = (await getI18n()).t;
-  const key = result.error.issues[0].message;
-  return { failure: { error: key in errors ? errors[key as ErrorKey] : errors.generic } };
+  const fields: Record<string, string> = {};
+  for (const { path, message } of result.error.issues) {
+    fields[String(path[0])] ??= message in errors ? errors[message as ErrorKey] : errors.generic;
+  }
+  return { failure: { error: errors.check, fields } };
 }

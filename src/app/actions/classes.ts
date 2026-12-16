@@ -22,7 +22,9 @@ export async function saveClass(classId: string | null, _: FormState, data: Form
   let id = classId;
   if (id) {
     const result = await db.updateClass(teacher.id, id, values);
-    if (result.error) return fail(result.error);
+    if (result.error) {
+      return fail(result.error, result.error === "capacityBelowActive" ? "capacity" : undefined);
+    }
   } else {
     id = (await db.createClass(teacher.id, values)).id;
   }

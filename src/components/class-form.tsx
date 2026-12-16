@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { saveClass } from "@/app/actions/classes";
 import { ActionForm } from "@/components/action-form";
+import { FieldError } from "@/components/field";
 import { Field, GradeSelect } from "@/components/fields";
 import { addDays, compareLessons, formatDate, isValidDate } from "@/lib/dates";
 import type { Dict } from "@/lib/i18n/en";
@@ -31,7 +32,7 @@ function LessonsField({ form, locale, initial }: {
       <input type="hidden" name="lessons" value={JSON.stringify(lessons)} />
       <div className="grid items-end gap-3 sm:grid-cols-[1fr_1fr_1fr_auto]">
         <Field label={form.date}>
-          <input type="date" className="input" value={date} onChange={(e) => setDate(e.target.value)} />
+          <input type="date" data-field="lessons" className="input" value={date} onChange={(e) => setDate(e.target.value)} />
         </Field>
         <Field label={form.time}>
           <input type="time" className="input" value={time} onChange={(e) => setTime(e.target.value)} />
@@ -68,6 +69,7 @@ function LessonsField({ form, locale, initial }: {
           ))}
         </ul>
       )}
+      <FieldError name="lessons" />
     </fieldset>
   );
 }
@@ -85,39 +87,39 @@ export function ClassForm({ cls, form, modes, locale }: {
       submitLabel={cls ? form.save : form.createClass}
       pendingLabel={form.saving}
     >
-      <Field label={form.classTitle}>
+      <Field name="title" label={form.classTitle}>
         <input name="title" className="input" defaultValue={cls?.title} />
       </Field>
-      <Field label={form.description}>
+      <Field name="description" label={form.description}>
         <textarea name="description" rows={3} className="input" defaultValue={cls?.description} />
       </Field>
-      <Field label={form.goal} hint={form.goalHint}>
+      <Field name="goal" label={form.goal} hint={form.goalHint}>
         <input name="goal" className="input" defaultValue={cls?.goal} />
       </Field>
-      <Field label={form.topics} hint={form.topicsHint}>
+      <Field name="topics" label={form.topics} hint={form.topicsHint}>
         <textarea name="topics" rows={5} className="input" defaultValue={cls?.topics.join("\n")} />
       </Field>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label={form.grade}><GradeSelect defaultValue={cls?.grade} /></Field>
-        <Field label={form.capacity}>
+        <Field name="grade" label={form.grade}><GradeSelect defaultValue={cls?.grade} /></Field>
+        <Field name="capacity" label={form.capacity}>
           <input name="capacity" type="number" min={1} max={50} className="input" defaultValue={cls?.capacity ?? 8} />
         </Field>
-        <Field label={form.duration}>
+        <Field name="durationMinutes" label={form.duration}>
           <input
             name="durationMinutes" type="number" min={15} max={300} step={5} className="input"
             defaultValue={cls?.durationMinutes ?? 60}
           />
         </Field>
-        <Field label={form.price} hint={form.priceHint}>
+        <Field name="price" label={form.price} hint={form.priceHint}>
           <input name="price" type="number" min={1} className="input" defaultValue={cls?.price ?? ""} />
         </Field>
-        <Field label={form.mode}>
+        <Field name="mode" label={form.mode}>
           <select name="mode" className="input" value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
             {MODES.map((option) => <option key={option} value={option}>{modes[option]}</option>)}
           </select>
         </Field>
         <div className={mode === "online" ? "hidden" : undefined}>
-          <Field label={form.location} hint={form.locationHint}>
+          <Field name="location" label={form.location} hint={form.locationHint}>
             <input name="location" className="input" defaultValue={cls?.location} />
           </Field>
         </div>

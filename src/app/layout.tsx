@@ -18,7 +18,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang={locale} className={noto.variable}>
       <body className="font-sans">
         <Header />
-        <main id="main" className="mx-auto max-w-6xl px-4 pt-8 pb-20">{children}</main>
+        <main id="main" className="mx-auto max-w-6xl px-4 pt-8 pb-[calc(var(--tab-bar)+6rem)]">{children}</main>
       </body>
     </html>
   );

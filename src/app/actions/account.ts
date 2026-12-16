@@ -19,7 +19,7 @@ export async function signup(_: FormState, data: FormData): Promise<FormState> {
   if (failure) return failure;
   const { password, ...profile } = values;
   const user = await createUser({ ...profile, passwordHash: await bcrypt.hash(password, 10) });
-  if (!user) return fail("emailTaken");
+  if (!user) return fail("emailTaken", "email");
   await createSession(user);
   redirect(safePath(data.get("next")));
 }

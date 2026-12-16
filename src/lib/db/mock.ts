@@ -188,6 +188,12 @@ export async function listApplicationsForTeacher(teacherId: string) {
   return applicationViews(read(), (_, c) => c.teacherId === teacherId);
 }
 
+export async function countPendingApplications(teacherId: string): Promise<number> {
+  const db = read();
+  const classIds = new Set(db.classes.filter((c) => c.teacherId === teacherId).map((c) => c.id));
+  return db.applications.filter((a) => a.status === "pending" && classIds.has(a.classId)).length;
+}
+
 export async function listApplicationsForStudent(studentId: string) {
   return applicationViews(read(), (a) => a.studentId === studentId);
 }

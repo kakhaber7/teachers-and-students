@@ -3,11 +3,13 @@ import {
   acceptSponsorship, approveApplication, declineSponsorship, rejectApplication,
 } from "@/app/actions/classes";
 import { ActionButton } from "@/components/action-form";
+import { Notices } from "@/components/notices";
 import { CardGrid, ClassCard, Section, Status } from "@/components/ui";
 import { requireUser } from "@/lib/auth";
+import { formatDate, localDate } from "@/lib/dates";
 import {
   listApplicationsForStudent, listApplicationsForTeacher, listClasses,
-  listSponsorshipsForBusiness, listSponsorshipsForTeacher,
+  listSponsorshipsForBusiness, listSponsorshipsForTeacher, type ApplicationView,
 } from "@/lib/db";
 import { getI18n } from "@/lib/i18n";
 
@@ -18,7 +20,7 @@ async function TeacherDashboard({ id }: { id: string }) {
   const requests = applications.filter(({ application }) => application.status === "pending");
   const offers = sponsorships.filter(({ sponsorship }) => sponsorship.status === "pending");
   return (
-    <>
+    <Notices>
       <Section title={t.dash.requests}>
         {requests.length === 0 ? (
           <p className="empty">{t.dash.noRequests}</p>
@@ -30,14 +32,39 @@ async function TeacherDashboard({ id }: { id: string }) {
                   <strong>{student.name}</strong> {t.dash.applied}{" "}
                   <Link href={`/dashboard/classes/${view.cls.id}`} className="link">{view.cls.title}</Link>
                 </p>
+                <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                  <span>{t.dash.studentGrade}: <strong>{t.cls.grade(application.grade)}</strong></span>
+                  <span>{t.dash.classGrade}: <strong>{t.cls.grade(view.cls.grade)}</strong></span>
+                  {application.grade !== view.cls.grade && (
+                    <span className="rounded bg-wait-soft px-2 py-0.5 text-xs font-semibold text-wait">
+                      {t.dash.differentGrade}
+                    </span>
+                  )}
+                </p>
                 <p className="mt-1 text-sm text-muted">
-                  {t.cls.grade(application.grade)}. {t.cls.seats(view.active, view.cls.capacity)}.
+                  {t.cls.seats(view.active, view.cls.capacity)}.{" "}
+                  {t.dash.sentOn(formatDate(localDate(application.createdAt), locale))}.
                 </p>
                 <p className="mt-3 text-sm wrap-anywhere whitespace-pre-line">{application.message}</p>
                 <p className="mt-3 text-xs text-muted">{t.dash.contactAfter}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
-                  <ActionButton action={approveApplication.bind(null, application.id)} label={t.dash.approve} />
-                  <ActionButton action={rejectApplication.bind(null, application.id)} label={t.dash.decline} className="btn-danger" />
+                  <ActionButton
+                    action={approveApplication.bind(null, application.id)}
+                    label={t.dash.approve}
+                    name={`${t.dash.approve}: ${student.name}`}
+                    success={{
+                      text: t.dash.approvedNotice(student.name, view.cls.title),
+                      href: `/messages/${student.id}`,
+                      linkLabel: t.dash.writeTo,
+                    }}
+                  />
+                  <ActionButton
+                    action={rejectApplication.bind(null, application.id)}
+                    label={t.dash.decline}
+                    name={`${t.dash.decline}: ${student.name}`}
+                    className="btn-danger"
+                    success={{ text: t.dash.declinedNotice(student.name, view.cls.title) }}
+                  />
                 </div>
               </article>
             ))}
@@ -55,8 +82,23 @@ async function TeacherDashboard({ id }: { id: string }) {
                   {t.dash.contact}: {business.email}, {business.phone}
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
-                  <ActionButton action={acceptSponsorship.bind(null, sponsorship.id)} label={t.dash.accept} />
-                  <ActionButton action={declineSponsorship.bind(null, sponsorship.id)} label={t.dash.decline} className="btn-danger" />
+                  <ActionButton
+                    action={acceptSponsorship.bind(null, sponsorship.id)}
+                    label={t.dash.accept}
+                    name={`${t.dash.accept}: ${business.name}`}
+                    success={{
+                      text: t.dash.acceptedNotice(business.name),
+                      href: `/teachers/${id}`,
+                      linkLabel: t.dash.viewProfile,
+                    }}
+                  />
+                  <ActionButton
+                    action={declineSponsorship.bind(null, sponsorship.id)}
+                    label={t.dash.decline}
+                    name={`${t.dash.decline}: ${business.name}`}
+                    className="btn-danger"
+                    success={{ text: t.dash.offerDeclinedNotice(business.name) }}
+                  />
                 </div>
               </article>
             ))}
@@ -74,15 +116,35 @@ async function TeacherDashboard({ id }: { id: string }) {
           </CardGrid>
         )}
       </Section>
-    </>
+    </Notices>
   );
 }
 
 async function StudentDashboard({ id }: { id: string }) {
   const [{ t, locale }, applications] = await Promise.all([getI18n(), listApplicationsForStudent(id)]);
   const approved = applications.filter(({ application }) => application.status === "approved");
+  const waiting = applications.filter(({ application }) => application.status === "pending");
+  const earlier = applications.filter(({ application }) => !["approved", "pending"].includes(application.status));
+
+  const list = (items: ApplicationView[]) => (
+    <ul className="card divide-y divide-line py-1">
+      {items.map(({ application, view }) => (
+        <li key={application.id} className="flex items-center justify-between gap-4 py-3">
+          <span>
+            <Link href={`/classes/${view.cls.id}`} className="link">{view.cls.title}</Link>
+            <span className="block text-sm text-muted">
+              {view.teacher.name}. {t.dash.sentOn(formatDate(localDate(application.createdAt), locale))}.
+            </span>
+          </span>
+          <Status status={application.status} t={t} />
+        </li>
+      ))}
+    </ul>
+  );
+
   return (
     <>
+      {waiting.length > 0 && <Section title={t.dash.waiting}>{list(waiting)}</Section>}
       <Section title={t.dash.studentClasses} action={<Link href="/classes" className="btn">{t.dash.browse}</Link>}>
         {approved.length === 0 ? (
           <p className="empty">{t.dash.noClassesStudent}</p>
@@ -100,23 +162,7 @@ async function StudentDashboard({ id }: { id: string }) {
           </div>
         )}
       </Section>
-      <Section title={t.dash.applications}>
-        {applications.length === 0 ? (
-          <p className="empty">{t.dash.noApplications}</p>
-        ) : (
-          <ul className="card divide-y divide-line py-1">
-            {applications.map(({ application, view }) => (
-              <li key={application.id} className="flex items-center justify-between gap-4 py-3">
-                <span>
-                  <Link href={`/classes/${view.cls.id}`} className="link">{view.cls.title}</Link>
-                  <span className="block text-sm text-muted">{view.teacher.name}</span>
-                </span>
-                <Status status={application.status} t={t} />
-              </li>
-            ))}
-          </ul>
-        )}
-      </Section>
+      {earlier.length > 0 && <Section title={t.dash.earlier}>{list(earlier)}</Section>}
     </>
   );
 }

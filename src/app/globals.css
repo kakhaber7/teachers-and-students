@@ -15,7 +15,40 @@
   --color-wait-soft: #fbf0d9;
 }
 
+:root {
+  --tab-bar: 0px;
+}
+
+/* Signed-in people have a bar at the bottom on phones. Keep everything else above it. */
+@media (width < 40rem) {
+  :root:has(.tab-bar) {
+    --tab-bar: 4rem;
+  }
+}
+
+/* The one authored moment of motion: a result arriving after a decision. */
+@media (prefers-reduced-motion: no-preference) {
+  .notice-in {
+    animation: notice-in 450ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes notice-in {
+    from {
+      clip-path: inset(0 100% 0 0 round 0.5rem);
+    }
+    to {
+      clip-path: inset(0 0 0 0 round 0.5rem);
+    }
+  }
+}
+
 @layer base {
+  html {
+    /* A focused field or jump target never hides under the bars at the bottom. */
+    scroll-padding-block: 1rem calc(var(--tab-bar) + 1rem);
+  }
+  ::selection {
+    @apply bg-brand text-white;
+  }
   body {
     @apply bg-page text-ink antialiased;
   }
@@ -39,7 +72,7 @@
     @apply rounded-lg border border-line bg-white p-5;
   }
   .btn {
-    @apply inline-flex min-h-10 items-center justify-center rounded-md border border-transparent bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-60;
+    @apply inline-flex min-h-10 items-center justify-center rounded-md border border-transparent bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-60 aria-disabled:cursor-progress;
   }
   .btn-quiet {
     @apply border-line bg-white text-ink hover:border-brand hover:bg-white hover:text-brand;
@@ -48,7 +81,7 @@
     @apply border-line bg-white text-danger hover:border-danger hover:bg-danger-soft;
   }
   .input {
-    @apply min-h-10 w-full rounded-md border border-[#8fa0ac] bg-white px-3 py-2 text-base font-normal sm:text-sm;
+    @apply min-h-10 w-full rounded-md border border-[#748794] bg-white px-3 py-2 text-base font-normal placeholder:text-muted aria-invalid:border-danger aria-invalid:bg-danger-soft sm:text-sm;
   }
   .link {
     @apply font-semibold text-brand underline-offset-4 hover:underline;

@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { logout, setLocale } from "@/app/actions/account";
-import { NavLink } from "@/components/nav-link";
+import { CalendarIcon, ChatIcon, ClassesIcon, HomeIcon, ProfileIcon, TeacherIcon } from "@/components/icons";
+import { NavLink, PhoneMenu, TabLink } from "@/components/nav-link";
 import { getCurrentUser } from "@/lib/auth";
-import { listConversations } from "@/lib/db";
+import { countPendingApplications, listConversations } from "@/lib/db";
 import { getI18n } from "@/lib/i18n";
 
 function Logo() {
@@ -13,61 +14,139 @@ function Logo() {
   );
 }
 
+/** `label` explains the number to screen readers. */
+function Badge({ count, label }: { count: number; label: string }) {
+  if (count === 0) return null;
+  return (
+    <span className="relative inline-block min-w-5 rounded-full bg-brand px-1.5 text-center text-xs leading-5 font-semibold text-white tabular-nums">
+      {count}
+      <span className="sr-only"> {label}</span>
+    </span>
+  );
+}
+
+/**
+ * From the `sm` size up, everything is in the header. On phones, signed-in
+ * people get their main pages in a bar at the bottom and the rest in a menu.
+ */
 export async function Header() {
   const [{ t, locale }, user] = await Promise.all([getI18n(), getCurrentUser()]);
   const canChat = user !== null && user.role !== "business";
-  const unread = canChat
-    ? (await listConversations(user)).reduce((sum, conversation) => sum + conversation.unread, 0)
-    : 0;
+  const [conversations, pending] = await Promise.all([
+    canChat ? listConversations(user) : [],
+    user?.role === "teacher" ? countPendingApplications(user.id) : 0,
+  ]);
+  const unread = conversations.reduce((sum, conversation) => sum + conversation.unread, 0);
   const other = locale === "ka" ? "en" : "ka";
+  const otherName = other === "ka" ? "ქართული" : "English";
+
+  const pendingBadge = pending > 0 && <Badge count={pending} label={t.nav.waiting} />;
+  const unreadBadge = unread > 0 && <Badge count={unread} label={t.chat.unread} />;
+  const menuItem = "flex min-h-11 w-full items-center rounded-md px-3 font-semibold hover:bg-page";
 
   return (
-    <header className="border-b border-line bg-white">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-white focus:p-3">
-        {t.nav.skip}
-      </a>
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 px-4 pt-2 lg:pb-2">
-        <Link href="/" className="flex items-center gap-2 py-2 text-lg font-bold">
-          <Logo />
-          TutorBridge
-        </Link>
-        <nav className="relative order-last flex w-full gap-5 overflow-x-auto [scrollbar-width:none] lg:order-none lg:w-auto">
-          <NavLink href="/classes">{t.nav.classes}</NavLink>
-          <NavLink href="/teachers">{t.nav.teachers}</NavLink>
-          {user && <NavLink href="/dashboard">{t.nav.dashboard}</NavLink>}
-          {canChat && (
-            <>
-              <NavLink href="/timetable">{t.nav.timetable}</NavLink>
-              <NavLink href="/messages">
-                {t.nav.messages}
-                {unread > 0 && (
-                  <span className="ml-1.5 rounded-full bg-brand px-1.5 py-0.5 text-xs text-white tabular-nums">
-                    {unread}<span className="sr-only"> {t.chat.unread}</span>
-                  </span>
-                )}
-              </NavLink>
-            </>
-          )}
-          {user && <NavLink href="/profile">{t.nav.profile}</NavLink>}
-        </nav>
-        <div className="ml-auto flex items-center gap-4 text-sm font-semibold">
-          <form action={setLocale}>
-            <button name="locale" value={other} lang={other} className="py-2 text-muted hover:text-ink">
-              {other === "ka" ? "ქართული" : "English"}
-            </button>
-          </form>
+    <>
+      <header className="border-b border-line bg-white">
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-white focus:p-3">
+          {t.nav.skip}
+        </a>
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 px-4 pt-2 max-sm:pb-2 lg:pb-2">
+          <Link href="/" className="flex items-center gap-2 py-2 text-lg font-bold">
+            <Logo />
+            TutorBridge
+          </Link>
+
           {user ? (
-            <form action={logout}>
-              <button className="py-2 text-muted hover:text-ink">{t.nav.logout}</button>
+            <div className="ml-auto sm:hidden">
+              <PhoneMenu label={t.nav.menu}>
+                {canChat && (
+                  <>
+                    <Link href="/teachers" className={menuItem}>{t.nav.teachers}</Link>
+                    <Link href="/profile" className={menuItem}>{t.nav.profile}</Link>
+                  </>
+                )}
+                <form action={setLocale}>
+                  <button name="locale" value={other} lang={other} className={menuItem}>{otherName}</button>
+                </form>
+                <form action={logout}>
+                  <button className={menuItem}>{t.nav.logout}</button>
+                </form>
+              </PhoneMenu>
+            </div>
+          ) : (
+            <Link href="/signup" className="btn ml-auto sm:hidden">{t.nav.signup}</Link>
+          )}
+
+          <nav
+            aria-label={t.nav.main}
+            className={`order-last w-full gap-5 lg:order-none lg:w-auto ${user ? "hidden sm:flex" : "flex max-sm:gap-4"}`}
+          >
+            <NavLink href="/classes">{t.nav.classes}</NavLink>
+            <NavLink href="/teachers">{t.nav.teachers}</NavLink>
+            {user ? (
+              <>
+                <NavLink href="/dashboard"><span className="mr-1.5">{t.nav.dashboard}</span>{pendingBadge}</NavLink>
+                {canChat && (
+                  <>
+                    <NavLink href="/timetable">{t.nav.timetable}</NavLink>
+                    <NavLink href="/messages"><span className="mr-1.5">{t.nav.messages}</span>{unreadBadge}</NavLink>
+                  </>
+                )}
+                <NavLink href="/profile">{t.nav.profile}</NavLink>
+              </>
+            ) : (
+              <>
+                <span className="flex sm:hidden"><NavLink href="/login">{t.nav.login}</NavLink></span>
+                <form action={setLocale} className="ml-auto sm:hidden">
+                  <button name="locale" value={other} aria-label={otherName} className="px-1 py-2 text-sm font-semibold text-muted">
+                    {other === "ka" ? "ქა" : "EN"}
+                  </button>
+                </form>
+              </>
+            )}
+          </nav>
+
+          <div className="ml-auto flex items-center gap-4 text-sm font-semibold max-sm:hidden">
+            <form action={setLocale}>
+              <button name="locale" value={other} lang={other} className="py-2 text-muted hover:text-ink">
+                {otherName}
+              </button>
             </form>
+            {user ? (
+              <form action={logout}>
+                <button className="py-2 text-muted hover:text-ink">{t.nav.logout}</button>
+              </form>
+            ) : (
+              <>
+                <Link href="/login" className="py-2 hover:text-brand">{t.nav.login}</Link>
+                <Link href="/signup" className="btn">{t.nav.signup}</Link>
+              </>
+            )}
+          </div>
+        </div>
+      </header>
+
+      {user && (
+        <nav
+          aria-label={t.nav.main}
+          className="tab-bar fixed inset-x-0 bottom-0 z-20 flex h-16 border-t border-line bg-white px-1 sm:hidden"
+        >
+          <TabLink href="/dashboard" icon={<HomeIcon />} badge={pendingBadge}>{t.nav.dashboard}</TabLink>
+          {canChat ? (
+            <>
+              <TabLink href="/timetable" icon={<CalendarIcon />}>{t.nav.timetable}</TabLink>
+              <TabLink href="/messages" icon={<ChatIcon />} badge={unreadBadge}>{t.nav.messagesShort}</TabLink>
+              <TabLink href="/classes" icon={<ClassesIcon />}>{t.nav.classes}</TabLink>
+            </>
           ) : (
             <>
-              <Link href="/login" className="py-2 hover:text-brand">{t.nav.login}</Link>
-              <Link href="/signup" className="btn hidden sm:inline-flex">{t.nav.signup}</Link>
+              <TabLink href="/teachers" icon={<TeacherIcon />}>{t.nav.teachers}</TabLink>
+              <TabLink href="/classes" icon={<ClassesIcon />}>{t.nav.classes}</TabLink>
+              <TabLink href="/profile" icon={<ProfileIcon />}>{t.nav.profile}</TabLink>
             </>
           )}
-        </div>
-      </div>
-    </header>
+        </nav>
+      )}
+    </>
   );
 }

@@ -31,7 +31,7 @@ async function SponsorPanel({ teacherId, t }: { teacherId: string; t: Dict }) {
           <p className="mt-2 mb-4 text-sm text-muted">{t.sponsor.text}</p>
           <ActionForm action={offerSponsorship} submitLabel={t.sponsor.submit} pendingLabel={t.form.saving}>
             <input type="hidden" name="teacherId" value={teacherId} />
-            <Field label={t.sponsor.message}>
+            <Field name="message" label={t.sponsor.message}>
               <textarea name="message" rows={3} className="input" />
             </Field>
           </ActionForm>

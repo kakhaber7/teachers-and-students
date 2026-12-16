@@ -37,7 +37,7 @@ export default async function TimetablePage({ searchParams }: {
             {[days[0], days[6]].map((day) => formatDate(day, locale, "long")).join(" – ")}
           </p>
         </div>
-        <nav className="flex flex-wrap gap-2">
+        <nav aria-label={t.nav.timetable} className="flex flex-wrap gap-2">
           <Link className="btn btn-quiet" href={`/timetable?week=${addDays(monday, -7)}`}>{t.timetable.previous}</Link>
           <Link className="btn btn-quiet" href="/timetable">{t.timetable.today}</Link>
           <Link className="btn btn-quiet" href={`/timetable?week=${addDays(monday, 7)}`}>{t.timetable.next}</Link>

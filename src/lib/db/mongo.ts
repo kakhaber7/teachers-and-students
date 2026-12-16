@@ -286,6 +286,12 @@ export async function listApplicationsForTeacher(teacherId: string) {
   return applicationViews({ classId: { $in: await classes.distinct("_id", { teacherId }) } });
 }
 
+export async function countPendingApplications(teacherId: string): Promise<number> {
+  const { classes, applications } = await getDb();
+  const classIds = await classes.distinct("_id", { teacherId });
+  return applications.countDocuments({ classId: { $in: classIds }, status: "pending" });
+}
+
 export async function listApplicationsForStudent(studentId: string) {
   return applicationViews({ studentId });
 }

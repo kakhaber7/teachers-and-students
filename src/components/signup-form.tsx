@@ -37,10 +37,10 @@ export function SignupForm({ form, subjects, roles, initialRole, next }: {
           ))}
         </div>
       </fieldset>
-      <Field label={form.email}>
+      <Field name="email" label={form.email}>
         <input name="email" type="email" className="input" autoComplete="email" />
       </Field>
-      <Field label={form.password} hint={form.passwordHint}>
+      <Field name="password" label={form.password} hint={form.passwordHint}>
         <input name="password" type="password" className="input" autoComplete="new-password" />
       </Field>
       <ProfileFields role={role} form={form} subjects={subjects} />

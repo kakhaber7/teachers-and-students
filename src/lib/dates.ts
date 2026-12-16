@@ -6,8 +6,11 @@ const DAY_MS = 86_400_000;
 
 const toUtc = (date: string) => new Date(`${date}T00:00:00Z`);
 
-export const today = () =>
-  new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE }).format(new Date());
+export const today = () => localDate(new Date().toISOString());
+
+/** The Georgian calendar date of a moment in time. */
+export const localDate = (iso: string) =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE }).format(new Date(iso));
 
 export const addDays = (date: string, days: number) =>
   new Date(toUtc(date).getTime() + days * DAY_MS).toISOString().slice(0, 10);
@@ -28,15 +31,27 @@ export const compareLessons = (a: Lesson, b: Lesson) =>
 
 // Written out because some browsers have no Georgian date names and would show English.
 const GEORGIAN_DAYS = ["კვი", "ორშ", "სამ", "ოთხ", "ხუთ", "პარ", "შაბ"];
+const GEORGIAN_WEEKDAYS = [
+  "კვირა", "ორშაბათი", "სამშაბათი", "ოთხშაბათი", "ხუთშაბათი", "პარასკევი", "შაბათი",
+];
 const GEORGIAN_MONTHS = [
   "იანვარი", "თებერვალი", "მარტი", "აპრილი", "მაისი", "ივნისი",
   "ივლისი", "აგვისტო", "სექტემბერი", "ოქტომბერი", "ნოემბერი", "დეკემბერი",
 ];
 
-/** short: "Mon 7 Dec", long: "7 December 2026" */
-export function formatDate(date: string, locale: string, style: "short" | "long" = "short") {
+type DateStyle = "short" | "long" | "weekday";
+
+const ENGLISH_OPTIONS: Record<DateStyle, Intl.DateTimeFormatOptions> = {
+  short: { weekday: "short", day: "numeric", month: "short" },
+  long: { day: "numeric", month: "long", year: "numeric" },
+  weekday: { weekday: "long" },
+};
+
+/** short: "Mon 7 Dec", long: "7 December 2026", weekday: "Monday" */
+export function formatDate(date: string, locale: string, style: DateStyle = "short") {
   const value = toUtc(date);
   if (locale === "ka") {
+    if (style === "weekday") return GEORGIAN_WEEKDAYS[value.getUTCDay()];
     const day = value.getUTCDate();
     const month = GEORGIAN_MONTHS[value.getUTCMonth()];
     return style === "short"
@@ -45,8 +60,7 @@ export function formatDate(date: string, locale: string, style: "short" | "long"
   }
   return new Intl.DateTimeFormat("en-GB", {
     timeZone: "UTC",
-    day: "numeric",
-    ...(style === "short" ? { weekday: "short", month: "short" } : { month: "long", year: "numeric" }),
+    ...ENGLISH_OPTIONS[style],
   }).format(value);
 }
 
