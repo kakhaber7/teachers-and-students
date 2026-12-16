@@ -1,0 +1,2163 @@
+{
+  "demo": {
+    "note": "Fictional sample data. Every demo account below uses this password.",
+    "password": "Bridge-demo-2026",
+    "teacher": "nino@example.com",
+    "student": "saba@example.com",
+    "business": "books@example.com"
+  },
+  "users": [
+    {
+      "id": "t1",
+      "role": "teacher",
+      "name": "Nino Beridze",
+      "email": "nino@example.com",
+      "phone": "+995 555 01 01 07",
+      "passwordHash": "$2b$10$unHiXoee2z7G03kzNkG.5.s6loy4r6ONwE.Su8QxynmG0nqJJaFI6",
+      "subject": "math",
+      "city": "Tbilisi",
+      "experienceYears": 12,
+      "bio": "I teach maths by solving problems together. Every lesson ends with one question you could not answer at the start.",
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "t2",
+      "role": "teacher",
+      "name": "Giorgi Kapanadze",
+      "email": "giorgi@example.com",
+      "phone": "+995 555 01 02 14",
+      "passwordHash": "$2b$10$unHiXoee2z7G03kzNkG.5.s6loy4r6ONwE.Su8QxynmG0nqJJaFI6",
+      "subject": "physics",
+      "city": "Tbilisi",
+      "experienceYears": 8,
+      "bio": "Former lab engineer. We run simple experiments at home and then work out why they behave the way they do.",
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "t3",
+      "role": "teacher",
+      "name": "Mariam Lomidze",
+      "email": "mariam@example.com",
+      "phone": "+995 555 01 03 21",
+      "passwordHash": "$2b$10$unHiXoee2z7G03kzNkG.5.s6loy4r6ONwE.Su8QxynmG0nqJJaFI6",
+      "subject": "english",
+      "city": "Batumi",
+      "experienceYears": 10,
+      "bio": "Speaking first, grammar second. My groups are small so that everyone talks in every lesson.",
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "t4",
+      "role": "teacher",
+      "name": "Luka Gelashvili",
+      "email": "luka@example.com",
+      "phone": "+995 555 01 04 28",
+      "passwordHash": "$2b$10$unHiXoee2z7G03kzNkG.5.s6loy4r6ONwE.Su8QxynmG0nqJJaFI6",
+      "subject": "programming",
+      "city": "Tbilisi",
+      "experienceYears": 6,
+      "bio": "Software developer teaching school students to build small, working programs from the first week.",
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "t5",
+      "role": "teacher",
+      "name": "Tamar Kvaratskhelia",
+      "email": "tamar@example.com",
+      "phone": "+995 555 01 05 35",
+      "passwordHash": "$2b$10$unHiXoee2z7G03kzNkG.5.s6loy4r6ONwE.Su8QxynmG0nqJJaFI6",
+      "subject": "chemistry",
+      "city": "Kutaisi",
+      "experienceYears": 15,
+      "bio": "Chemistry makes sense once you can picture the molecules. I use models, drawings and a lot of practice questions.",
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "t6",
+      "role": "teacher",
+      "name": "Davit Tsiklauri",
+      "email": "davit@example.com",
+      "phone": "+995 555 01 06 42",
+      "passwordHash": "$2b$10$unHiXoee2z7G03kzNkG.5.s6loy4r6ONwE.Su8QxynmG0nqJJaFI6",
+      "subject": "history",
+      "city": "Tbilisi",
+      "experienceYears": 9,
+      "bio": "We read original sources and argue about them. Good history essays start with good questions.",
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "t7",
+      "role": "teacher",
+      "name": "Ana Maisuradze",
+      "email": "ana@example.com",
+      "phone": "+995 555 01 07 49",
+      "passwordHash": "$2b$10$unHiXoee2z7G03kzNkG.5.s6loy4r6ONwE.Su8QxynmG0nqJJaFI6",
+      "subject": "biology",
+      "city": "Rustavi",
+      "experienceYears": 7,
+      "bio": "Biology for students who plan to study medicine, and for anyone curious about how living things work.",
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "t8",
+      "role": "teacher",
+      "name": "Irakli Jorjadze",
+      "email": "irakli@example.com",
+      "phone": "+995 555 01 08 56",
+      "passwordHash": "$2b$10$unHiXoee2z7G03kzNkG.5.s6loy4r6ONwE.Su8QxynmG0nqJJaFI6",
+      "subject": "georgian",
+      "city": "Tbilisi",
+      "experienceYears": 20,
+      "bio": "Literature and writing for school students. I give detailed written comments on every essay.",
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "s1",
+      "role": "student",
+      "name": "Saba Mchedlidze",
+      "email": "saba@example.com",
+      "phone": "+995 555 01 09 63",
+      "passwordHash": "$2b$10$unHiXoee2z7G03kzNkG.5.s6loy4r6ONwE.Su8QxynmG0nqJJaFI6",
+      "grade": 9,
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "s2",
+      "role": "student",
+      "name": "Elene Gogoladze",
+      "email": "elene@example.com",
+      "phone": "+995 555 01 10 70",
+      "passwordHash": "$2b$10$unHiXoee2z7G03kzNkG.5.s6loy4r6ONwE.Su8QxynmG0nqJJaFI6",
+      "grade": 9,
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "s3",
+      "role": "student",
+      "name": "Nika Abashidze",
+      "email": "nika@example.com",
+      "phone": "+995 555 01 11 77",
+      "passwordHash": "$2b$10$unHiXoee2z7G03kzNkG.5.s6loy4r6ONwE.Su8QxynmG0nqJJaFI6",
+      "grade": 10,
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "s4",
+      "role": "student",
+      "name": "Salome Tsereteli",
+      "email": "salome@example.com",
+      "phone": "+995 555 01 12 84",
+      "passwordHash": "$2b$10$unHiXoee2z7G03kzNkG.5.s6loy4r6ONwE.Su8QxynmG0nqJJaFI6",
+      "grade": 11,
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "s5",
+      "role": "student",
+      "name": "Luka Kobakhidze",
+      "email": "lukak@example.com",
+      "phone": "+995 555 01 13 91",
+      "passwordHash": "$2b$10$unHiXoee2z7G03kzNkG.5.s6loy4r6ONwE.Su8QxynmG0nqJJaFI6",
+      "grade": 8,
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "s6",
+      "role": "student",
+      "name": "Mariami Japaridze",
+      "email": "mariami@example.com",
+      "phone": "+995 555 01 14 98",
+      "passwordHash": "$2b$10$unHiXoee2z7G03kzNkG.5.s6loy4r6ONwE.Su8QxynmG0nqJJaFI6",
+      "grade": 12,
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "s7",
+      "role": "student",
+      "name": "Sandro Nozadze",
+      "email": "sandro@example.com",
+      "phone": "+995 555 01 15 05",
+      "passwordHash": "$2b$10$unHiXoee2z7G03kzNkG.5.s6loy4r6ONwE.Su8QxynmG0nqJJaFI6",
+      "grade": 10,
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "s8",
+      "role": "student",
+      "name": "Keti Shengelia",
+      "email": "keti@example.com",
+      "phone": "+995 555 01 16 12",
+      "passwordHash": "$2b$10$unHiXoee2z7G03kzNkG.5.s6loy4r6ONwE.Su8QxynmG0nqJJaFI6",
+      "grade": 7,
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "s9",
+      "role": "student",
+      "name": "Gega Chkheidze",
+      "email": "gega@example.com",
+      "phone": "+995 555 01 17 19",
+      "passwordHash": "$2b$10$unHiXoee2z7G03kzNkG.5.s6loy4r6ONwE.Su8QxynmG0nqJJaFI6",
+      "grade": 11,
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "s10",
+      "role": "student",
+      "name": "Barbare Kiknadze",
+      "email": "barbare@example.com",
+      "phone": "+995 555 01 18 26",
+      "passwordHash": "$2b$10$unHiXoee2z7G03kzNkG.5.s6loy4r6ONwE.Su8QxynmG0nqJJaFI6",
+      "grade": 12,
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "s11",
+      "role": "student",
+      "name": "Tornike Gvenetadze",
+      "email": "tornike@example.com",
+      "phone": "+995 555 01 19 33",
+      "passwordHash": "$2b$10$unHiXoee2z7G03kzNkG.5.s6loy4r6ONwE.Su8QxynmG0nqJJaFI6",
+      "grade": 6,
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "s12",
+      "role": "student",
+      "name": "Anano Sulaberidze",
+      "email": "anano@example.com",
+      "phone": "+995 555 01 20 40",
+      "passwordHash": "$2b$10$unHiXoee2z7G03kzNkG.5.s6loy4r6ONwE.Su8QxynmG0nqJJaFI6",
+      "grade": 9,
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "b1",
+      "role": "business",
+      "name": "Kavkasia Robotics",
+      "email": "robotics@example.com",
+      "phone": "+995 555 01 21 47",
+      "passwordHash": "$2b$10$unHiXoee2z7G03kzNkG.5.s6loy4r6ONwE.Su8QxynmG0nqJJaFI6",
+      "industry": "Robotics",
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "b2",
+      "role": "business",
+      "name": "Mtkvari Books",
+      "email": "books@example.com",
+      "phone": "+995 555 01 22 54",
+      "passwordHash": "$2b$10$unHiXoee2z7G03kzNkG.5.s6loy4r6ONwE.Su8QxynmG0nqJJaFI6",
+      "industry": "Publishing",
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "b3",
+      "role": "business",
+      "name": "Alazani Foods",
+      "email": "alazani@example.com",
+      "phone": "+995 555 01 23 61",
+      "passwordHash": "$2b$10$unHiXoee2z7G03kzNkG.5.s6loy4r6ONwE.Su8QxynmG0nqJJaFI6",
+      "industry": "Food production",
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "b4",
+      "role": "business",
+      "name": "Svaneti Software",
+      "email": "svaneti@example.com",
+      "phone": "+995 555 01 24 68",
+      "passwordHash": "$2b$10$unHiXoee2z7G03kzNkG.5.s6loy4r6ONwE.Su8QxynmG0nqJJaFI6",
+      "industry": "Software",
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "b5",
+      "role": "business",
+      "name": "Rioni Health",
+      "email": "rioni@example.com",
+      "phone": "+995 555 01 25 75",
+      "passwordHash": "$2b$10$unHiXoee2z7G03kzNkG.5.s6loy4r6ONwE.Su8QxynmG0nqJJaFI6",
+      "industry": "Healthcare",
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    }
+  ],
+  "classes": [
+    {
+      "id": "c1",
+      "teacherId": "t1",
+      "title": "Algebra foundations",
+      "description": "A steady course for students who want firm algebra before upper school.",
+      "grade": 9,
+      "topics": [
+        "Linear equations",
+        "Systems of equations",
+        "Factoring",
+        "Quadratic equations",
+        "Graphs of functions"
+      ],
+      "goal": "Solve any Grade 9 linear or quadratic equation without help.",
+      "durationMinutes": 60,
+      "capacity": 8,
+      "price": 120,
+      "mode": "online",
+      "location": "",
+      "lessons": [
+        {
+          "date": "2026-12-07",
+          "time": "16:00"
+        },
+        {
+          "date": "2026-12-09",
+          "time": "16:00"
+        },
+        {
+          "date": "2026-12-14",
+          "time": "16:00"
+        },
+        {
+          "date": "2026-12-16",
+          "time": "16:00"
+        },
+        {
+          "date": "2026-12-21",
+          "time": "16:00"
+        },
+        {
+          "date": "2026-12-23",
+          "time": "16:00"
+        },
+        {
+          "date": "2026-12-28",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-01-11",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-01-13",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-01-18",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-01-20",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-01-25",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-01-27",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-02-01",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-02-03",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-02-08",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-02-10",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-02-15",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-02-17",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-02-22",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-02-24",
+          "time": "16:00"
+        }
+      ],
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "c2",
+      "teacherId": "t1",
+      "title": "Geometry and proofs",
+      "description": "We learn to explain why a result is true, and not only that it is.",
+      "grade": 10,
+      "topics": [
+        "Triangles",
+        "Circles",
+        "Similarity",
+        "Proof techniques"
+      ],
+      "goal": "Write a complete geometric proof on your own.",
+      "durationMinutes": 90,
+      "capacity": 4,
+      "price": 140,
+      "mode": "inPerson",
+      "location": "Vake, Tbilisi",
+      "lessons": [
+        {
+          "date": "2026-12-12",
+          "time": "12:00"
+        },
+        {
+          "date": "2026-12-19",
+          "time": "12:00"
+        },
+        {
+          "date": "2026-12-26",
+          "time": "12:00"
+        },
+        {
+          "date": "2027-01-09",
+          "time": "12:00"
+        },
+        {
+          "date": "2027-01-16",
+          "time": "12:00"
+        },
+        {
+          "date": "2027-01-23",
+          "time": "12:00"
+        },
+        {
+          "date": "2027-01-30",
+          "time": "12:00"
+        },
+        {
+          "date": "2027-02-06",
+          "time": "12:00"
+        },
+        {
+          "date": "2027-02-13",
+          "time": "12:00"
+        },
+        {
+          "date": "2027-02-20",
+          "time": "12:00"
+        },
+        {
+          "date": "2027-02-27",
+          "time": "12:00"
+        },
+        {
+          "date": "2027-03-06",
+          "time": "12:00"
+        },
+        {
+          "date": "2027-03-13",
+          "time": "12:00"
+        }
+      ],
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "c3",
+      "teacherId": "t1",
+      "title": "Final maths exam preparation",
+      "description": "Timed practice with a review of every mistake.",
+      "grade": 12,
+      "topics": [
+        "Functions",
+        "Trigonometry",
+        "Probability",
+        "Exam strategy",
+        "Mock exams"
+      ],
+      "goal": "Score above 80% on a full mock exam.",
+      "durationMinutes": 90,
+      "capacity": 10,
+      "price": 180,
+      "mode": "online",
+      "location": "",
+      "lessons": [
+        {
+          "date": "2027-01-11",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-01-14",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-01-18",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-01-21",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-01-25",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-01-28",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-02-01",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-02-04",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-02-08",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-02-11",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-02-15",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-02-18",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-02-22",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-02-25",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-03-01",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-03-04",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-03-08",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-03-11",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-03-15",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-03-18",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-03-22",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-03-25",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-03-29",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-04-01",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-04-05",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-04-08",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-04-12",
+          "time": "18:30"
+        },
+        {
+          "date": "2027-04-15",
+          "time": "18:30"
+        }
+      ],
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "c4",
+      "teacherId": "t2",
+      "title": "Mechanics you can test at home",
+      "description": "Free course. You need a ruler, a phone and some household objects.",
+      "grade": 9,
+      "topics": [
+        "Speed and acceleration",
+        "Forces",
+        "Newton's laws",
+        "Energy"
+      ],
+      "goal": "Predict the result of a motion experiment before running it.",
+      "durationMinutes": 60,
+      "capacity": 10,
+      "price": null,
+      "mode": "online",
+      "location": "",
+      "lessons": [
+        {
+          "date": "2026-12-08",
+          "time": "17:00"
+        },
+        {
+          "date": "2026-12-15",
+          "time": "17:00"
+        },
+        {
+          "date": "2026-12-22",
+          "time": "17:00"
+        },
+        {
+          "date": "2026-12-29",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-01-12",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-01-19",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-01-26",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-02-02",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-02-09",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-02-16",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-02-23",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-03-02",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-03-09",
+          "time": "17:00"
+        }
+      ],
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "c5",
+      "teacherId": "t2",
+      "title": "Electricity and circuits",
+      "description": "Hands-on lessons with real components.",
+      "grade": 11,
+      "topics": [
+        "Charge and current",
+        "Ohm's law",
+        "Series and parallel circuits",
+        "Magnetism"
+      ],
+      "goal": "Design and build a working circuit from a description.",
+      "durationMinutes": 75,
+      "capacity": 3,
+      "price": 130,
+      "mode": "inPerson",
+      "location": "Saburtalo, Tbilisi",
+      "lessons": [
+        {
+          "date": "2026-12-10",
+          "time": "17:30"
+        },
+        {
+          "date": "2026-12-17",
+          "time": "17:30"
+        },
+        {
+          "date": "2026-12-24",
+          "time": "17:30"
+        },
+        {
+          "date": "2027-01-14",
+          "time": "17:30"
+        },
+        {
+          "date": "2027-01-21",
+          "time": "17:30"
+        },
+        {
+          "date": "2027-01-28",
+          "time": "17:30"
+        },
+        {
+          "date": "2027-02-04",
+          "time": "17:30"
+        },
+        {
+          "date": "2027-02-11",
+          "time": "17:30"
+        },
+        {
+          "date": "2027-02-18",
+          "time": "17:30"
+        },
+        {
+          "date": "2027-02-25",
+          "time": "17:30"
+        },
+        {
+          "date": "2027-03-04",
+          "time": "17:30"
+        }
+      ],
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "c6",
+      "teacherId": "t3",
+      "title": "Conversational English",
+      "description": "Short lessons twice a week with plenty of speaking.",
+      "grade": 8,
+      "topics": [
+        "Everyday situations",
+        "Telling stories",
+        "Asking questions",
+        "Pronunciation"
+      ],
+      "goal": "Hold a 10-minute conversation in English with no preparation.",
+      "durationMinutes": 45,
+      "capacity": 6,
+      "price": 90,
+      "mode": "online",
+      "location": "",
+      "lessons": [
+        {
+          "date": "2026-12-07",
+          "time": "15:00"
+        },
+        {
+          "date": "2026-12-10",
+          "time": "15:00"
+        },
+        {
+          "date": "2026-12-14",
+          "time": "15:00"
+        },
+        {
+          "date": "2026-12-17",
+          "time": "15:00"
+        },
+        {
+          "date": "2026-12-21",
+          "time": "15:00"
+        },
+        {
+          "date": "2026-12-24",
+          "time": "15:00"
+        },
+        {
+          "date": "2026-12-28",
+          "time": "15:00"
+        },
+        {
+          "date": "2027-01-11",
+          "time": "15:00"
+        },
+        {
+          "date": "2027-01-14",
+          "time": "15:00"
+        },
+        {
+          "date": "2027-01-18",
+          "time": "15:00"
+        },
+        {
+          "date": "2027-01-21",
+          "time": "15:00"
+        },
+        {
+          "date": "2027-01-25",
+          "time": "15:00"
+        },
+        {
+          "date": "2027-01-28",
+          "time": "15:00"
+        },
+        {
+          "date": "2027-02-01",
+          "time": "15:00"
+        },
+        {
+          "date": "2027-02-04",
+          "time": "15:00"
+        },
+        {
+          "date": "2027-02-08",
+          "time": "15:00"
+        },
+        {
+          "date": "2027-02-11",
+          "time": "15:00"
+        },
+        {
+          "date": "2027-02-15",
+          "time": "15:00"
+        },
+        {
+          "date": "2027-02-18",
+          "time": "15:00"
+        },
+        {
+          "date": "2027-02-22",
+          "time": "15:00"
+        },
+        {
+          "date": "2027-02-25",
+          "time": "15:00"
+        },
+        {
+          "date": "2027-03-01",
+          "time": "15:00"
+        },
+        {
+          "date": "2027-03-04",
+          "time": "15:00"
+        }
+      ],
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "c7",
+      "teacherId": "t3",
+      "title": "B2 exam English",
+      "description": "Covers all four skills, with a practice paper each month.",
+      "grade": 11,
+      "topics": [
+        "Reading strategies",
+        "Essay writing",
+        "Listening practice",
+        "Speaking practice"
+      ],
+      "goal": "Pass a B2-level English exam.",
+      "durationMinutes": 90,
+      "capacity": 8,
+      "price": 160,
+      "mode": "online",
+      "location": "",
+      "lessons": [
+        {
+          "date": "2026-12-11",
+          "time": "18:00"
+        },
+        {
+          "date": "2026-12-18",
+          "time": "18:00"
+        },
+        {
+          "date": "2026-12-25",
+          "time": "18:00"
+        },
+        {
+          "date": "2027-01-15",
+          "time": "18:00"
+        },
+        {
+          "date": "2027-01-22",
+          "time": "18:00"
+        },
+        {
+          "date": "2027-01-29",
+          "time": "18:00"
+        },
+        {
+          "date": "2027-02-05",
+          "time": "18:00"
+        },
+        {
+          "date": "2027-02-12",
+          "time": "18:00"
+        },
+        {
+          "date": "2027-02-19",
+          "time": "18:00"
+        },
+        {
+          "date": "2027-02-26",
+          "time": "18:00"
+        },
+        {
+          "date": "2027-03-05",
+          "time": "18:00"
+        },
+        {
+          "date": "2027-03-12",
+          "time": "18:00"
+        },
+        {
+          "date": "2027-03-19",
+          "time": "18:00"
+        }
+      ],
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "c8",
+      "teacherId": "t4",
+      "title": "First steps in Python",
+      "description": "Free course for complete beginners. You need a computer and a keyboard.",
+      "grade": 7,
+      "topics": [
+        "Variables",
+        "Conditions",
+        "Loops",
+        "Functions",
+        "Simple games"
+      ],
+      "goal": "Build and present your own small game.",
+      "durationMinutes": 60,
+      "capacity": 12,
+      "price": null,
+      "mode": "online",
+      "location": "",
+      "lessons": [
+        {
+          "date": "2026-12-12",
+          "time": "11:00"
+        },
+        {
+          "date": "2026-12-19",
+          "time": "11:00"
+        },
+        {
+          "date": "2026-12-26",
+          "time": "11:00"
+        },
+        {
+          "date": "2027-01-09",
+          "time": "11:00"
+        },
+        {
+          "date": "2027-01-16",
+          "time": "11:00"
+        },
+        {
+          "date": "2027-01-23",
+          "time": "11:00"
+        },
+        {
+          "date": "2027-01-30",
+          "time": "11:00"
+        },
+        {
+          "date": "2027-02-06",
+          "time": "11:00"
+        },
+        {
+          "date": "2027-02-13",
+          "time": "11:00"
+        },
+        {
+          "date": "2027-02-20",
+          "time": "11:00"
+        },
+        {
+          "date": "2027-02-27",
+          "time": "11:00"
+        },
+        {
+          "date": "2027-03-06",
+          "time": "11:00"
+        },
+        {
+          "date": "2027-03-13",
+          "time": "11:00"
+        }
+      ],
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "c9",
+      "teacherId": "t4",
+      "title": "Web development basics",
+      "description": "We build one website across the whole course.",
+      "grade": 10,
+      "topics": [
+        "HTML",
+        "CSS layout",
+        "JavaScript basics",
+        "Publishing a site"
+      ],
+      "goal": "Publish a personal website that you built yourself.",
+      "durationMinutes": 90,
+      "capacity": 8,
+      "price": 150,
+      "mode": "online",
+      "location": "",
+      "lessons": [
+        {
+          "date": "2026-12-09",
+          "time": "19:00"
+        },
+        {
+          "date": "2026-12-16",
+          "time": "19:00"
+        },
+        {
+          "date": "2026-12-23",
+          "time": "19:00"
+        },
+        {
+          "date": "2027-01-13",
+          "time": "19:00"
+        },
+        {
+          "date": "2027-01-20",
+          "time": "19:00"
+        },
+        {
+          "date": "2027-01-27",
+          "time": "19:00"
+        },
+        {
+          "date": "2027-02-03",
+          "time": "19:00"
+        },
+        {
+          "date": "2027-02-10",
+          "time": "19:00"
+        },
+        {
+          "date": "2027-02-17",
+          "time": "19:00"
+        },
+        {
+          "date": "2027-02-24",
+          "time": "19:00"
+        },
+        {
+          "date": "2027-03-03",
+          "time": "19:00"
+        },
+        {
+          "date": "2027-03-10",
+          "time": "19:00"
+        }
+      ],
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "c10",
+      "teacherId": "t5",
+      "title": "Atoms, bonds and reactions",
+      "description": "Models and drawings come first, formulas second.",
+      "grade": 9,
+      "topics": [
+        "Atomic structure",
+        "Periodic table",
+        "Chemical bonds",
+        "Balancing equations"
+      ],
+      "goal": "Balance and explain any Grade 9 chemical reaction.",
+      "durationMinutes": 60,
+      "capacity": 8,
+      "price": 100,
+      "mode": "inPerson",
+      "location": "City centre, Kutaisi",
+      "lessons": [
+        {
+          "date": "2026-12-08",
+          "time": "16:00"
+        },
+        {
+          "date": "2026-12-15",
+          "time": "16:00"
+        },
+        {
+          "date": "2026-12-22",
+          "time": "16:00"
+        },
+        {
+          "date": "2026-12-29",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-01-12",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-01-19",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-01-26",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-02-02",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-02-09",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-02-16",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-02-23",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-03-02",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-03-09",
+          "time": "16:00"
+        }
+      ],
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "c11",
+      "teacherId": "t5",
+      "title": "Organic chemistry",
+      "description": "For students who need chemistry for university entry.",
+      "grade": 12,
+      "topics": [
+        "Hydrocarbons",
+        "Functional groups",
+        "Isomers",
+        "Reaction types"
+      ],
+      "goal": "Name and draw the main organic compounds from memory.",
+      "durationMinutes": 90,
+      "capacity": 5,
+      "price": 170,
+      "mode": "online",
+      "location": "",
+      "lessons": [
+        {
+          "date": "2027-01-13",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-01-20",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-01-27",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-02-03",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-02-10",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-02-17",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-02-24",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-03-03",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-03-10",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-03-17",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-03-24",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-03-31",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-04-07",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-04-14",
+          "time": "17:00"
+        }
+      ],
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "c12",
+      "teacherId": "t6",
+      "title": "Georgia in the 20th century",
+      "description": "Free reading and discussion group.",
+      "grade": 11,
+      "topics": [
+        "First Democratic Republic",
+        "Soviet period",
+        "Independence",
+        "Working with sources"
+      ],
+      "goal": "Write a well-argued essay using original sources.",
+      "durationMinutes": 60,
+      "capacity": 12,
+      "price": null,
+      "mode": "online",
+      "location": "",
+      "lessons": [
+        {
+          "date": "2026-12-09",
+          "time": "17:00"
+        },
+        {
+          "date": "2026-12-16",
+          "time": "17:00"
+        },
+        {
+          "date": "2026-12-23",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-01-13",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-01-20",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-01-27",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-02-03",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-02-10",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-02-17",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-02-24",
+          "time": "17:00"
+        },
+        {
+          "date": "2027-03-03",
+          "time": "17:00"
+        }
+      ],
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "c13",
+      "teacherId": "t6",
+      "title": "World history for exams",
+      "description": "Structured review, one period at a time.",
+      "grade": 12,
+      "topics": [
+        "Industrial revolution",
+        "World wars",
+        "Cold War",
+        "Exam essays"
+      ],
+      "goal": "Answer every past exam question on the course topics.",
+      "durationMinutes": 75,
+      "capacity": 8,
+      "price": 120,
+      "mode": "inPerson",
+      "location": "Vera, Tbilisi",
+      "lessons": [
+        {
+          "date": "2026-12-12",
+          "time": "15:00"
+        },
+        {
+          "date": "2026-12-19",
+          "time": "15:00"
+        },
+        {
+          "date": "2026-12-26",
+          "time": "15:00"
+        },
+        {
+          "date": "2027-01-09",
+          "time": "15:00"
+        },
+        {
+          "date": "2027-01-16",
+          "time": "15:00"
+        },
+        {
+          "date": "2027-01-23",
+          "time": "15:00"
+        },
+        {
+          "date": "2027-01-30",
+          "time": "15:00"
+        },
+        {
+          "date": "2027-02-06",
+          "time": "15:00"
+        },
+        {
+          "date": "2027-02-13",
+          "time": "15:00"
+        },
+        {
+          "date": "2027-02-20",
+          "time": "15:00"
+        },
+        {
+          "date": "2027-02-27",
+          "time": "15:00"
+        },
+        {
+          "date": "2027-03-06",
+          "time": "15:00"
+        },
+        {
+          "date": "2027-03-13",
+          "time": "15:00"
+        }
+      ],
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "c14",
+      "teacherId": "t7",
+      "title": "Human body systems",
+      "description": "A clear introduction with diagrams you draw yourself.",
+      "grade": 8,
+      "topics": [
+        "Cells and tissues",
+        "Circulation",
+        "Breathing",
+        "Digestion",
+        "Nervous system"
+      ],
+      "goal": "Explain how five body systems work together.",
+      "durationMinutes": 60,
+      "capacity": 10,
+      "price": 80,
+      "mode": "online",
+      "location": "",
+      "lessons": [
+        {
+          "date": "2026-12-10",
+          "time": "16:30"
+        },
+        {
+          "date": "2026-12-17",
+          "time": "16:30"
+        },
+        {
+          "date": "2026-12-24",
+          "time": "16:30"
+        },
+        {
+          "date": "2027-01-14",
+          "time": "16:30"
+        },
+        {
+          "date": "2027-01-21",
+          "time": "16:30"
+        },
+        {
+          "date": "2027-01-28",
+          "time": "16:30"
+        },
+        {
+          "date": "2027-02-04",
+          "time": "16:30"
+        },
+        {
+          "date": "2027-02-11",
+          "time": "16:30"
+        },
+        {
+          "date": "2027-02-18",
+          "time": "16:30"
+        },
+        {
+          "date": "2027-02-25",
+          "time": "16:30"
+        },
+        {
+          "date": "2027-03-04",
+          "time": "16:30"
+        }
+      ],
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "c15",
+      "teacherId": "t7",
+      "title": "Biology for future doctors",
+      "description": "A very small group with close individual attention.",
+      "grade": 12,
+      "topics": [
+        "Genetics",
+        "Cell biology",
+        "Physiology",
+        "Evolution"
+      ],
+      "goal": "Reach the biology level needed for medical school entry.",
+      "durationMinutes": 90,
+      "capacity": 2,
+      "price": 200,
+      "mode": "online",
+      "location": "",
+      "lessons": [
+        {
+          "date": "2026-12-11",
+          "time": "16:00"
+        },
+        {
+          "date": "2026-12-18",
+          "time": "16:00"
+        },
+        {
+          "date": "2026-12-25",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-01-15",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-01-22",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-01-29",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-02-05",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-02-12",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-02-19",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-02-26",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-03-05",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-03-12",
+          "time": "16:00"
+        },
+        {
+          "date": "2027-03-19",
+          "time": "16:00"
+        }
+      ],
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": "c16",
+      "teacherId": "t8",
+      "title": "Essay writing in Georgian",
+      "description": "You write every week and get written comments each time.",
+      "grade": 10,
+      "topics": [
+        "Choosing a thesis",
+        "Building an argument",
+        "Style",
+        "Editing"
+      ],
+      "goal": "Write a clear, well-structured essay in 60 minutes.",
+      "durationMinutes": 75,
+      "capacity": 6,
+      "price": 110,
+      "mode": "inPerson",
+      "location": "Mtatsminda, Tbilisi",
+      "lessons": [
+        {
+          "date": "2026-12-07",
+          "time": "17:30"
+        },
+        {
+          "date": "2026-12-14",
+          "time": "17:30"
+        },
+        {
+          "date": "2026-12-21",
+          "time": "17:30"
+        },
+        {
+          "date": "2026-12-28",
+          "time": "17:30"
+        },
+        {
+          "date": "2027-01-11",
+          "time": "17:30"
+        },
+        {
+          "date": "2027-01-18",
+          "time": "17:30"
+        },
+        {
+          "date": "2027-01-25",
+          "time": "17:30"
+        },
+        {
+          "date": "2027-02-01",
+          "time": "17:30"
+        },
+        {
+          "date": "2027-02-08",
+          "time": "17:30"
+        },
+        {
+          "date": "2027-02-15",
+          "time": "17:30"
+        },
+        {
+          "date": "2027-02-22",
+          "time": "17:30"
+        },
+        {
+          "date": "2027-03-01",
+          "time": "17:30"
+        },
+        {
+          "date": "2027-03-08",
+          "time": "17:30"
+        }
+      ],
+      "createdAt": "2026-11-20T09:00:00.000Z"
+    }
+  ],
+  "applications": [
+    {
+      "id": "a1",
+      "classId": "c1",
+      "studentId": "s1",
+      "message": "I want to get stronger in this subject before the next school year.",
+      "grade": 9,
+      "phone": "+995 555 01 09 63",
+      "status": "approved",
+      "createdAt": "2026-11-22T10:00:00.000Z"
+    },
+    {
+      "id": "a2",
+      "classId": "c1",
+      "studentId": "s2",
+      "message": "A friend recommended your lessons and the topics match what we study at school.",
+      "grade": 9,
+      "phone": "+995 555 01 10 70",
+      "status": "approved",
+      "createdAt": "2026-11-23T10:01:00.000Z"
+    },
+    {
+      "id": "a3",
+      "classId": "c1",
+      "studentId": "s12",
+      "message": "I find this topic difficult and would like regular practice.",
+      "grade": 9,
+      "phone": "+995 555 01 20 40",
+      "status": "approved",
+      "createdAt": "2026-11-24T10:02:00.000Z"
+    },
+    {
+      "id": "a4",
+      "classId": "c1",
+      "studentId": "s5",
+      "message": "The goal of this class is exactly what I need.",
+      "grade": 8,
+      "phone": "+995 555 01 13 91",
+      "status": "pending",
+      "createdAt": "2026-11-25T10:03:00.000Z"
+    },
+    {
+      "id": "a5",
+      "classId": "c1",
+      "studentId": "s3",
+      "message": "I want to get stronger in this subject before the next school year.",
+      "grade": 10,
+      "phone": "+995 555 01 11 77",
+      "status": "pending",
+      "createdAt": "2026-11-26T10:04:00.000Z"
+    },
+    {
+      "id": "a6",
+      "classId": "c2",
+      "studentId": "s3",
+      "message": "A friend recommended your lessons and the topics match what we study at school.",
+      "grade": 10,
+      "phone": "+995 555 01 11 77",
+      "status": "approved",
+      "createdAt": "2026-11-27T10:05:00.000Z"
+    },
+    {
+      "id": "a7",
+      "classId": "c2",
+      "studentId": "s7",
+      "message": "I find this topic difficult and would like regular practice.",
+      "grade": 10,
+      "phone": "+995 555 01 15 05",
+      "status": "approved",
+      "createdAt": "2026-11-28T10:06:00.000Z"
+    },
+    {
+      "id": "a8",
+      "classId": "c2",
+      "studentId": "s1",
+      "message": "The goal of this class is exactly what I need.",
+      "grade": 9,
+      "phone": "+995 555 01 09 63",
+      "status": "approved",
+      "createdAt": "2026-11-29T10:07:00.000Z"
+    },
+    {
+      "id": "a9",
+      "classId": "c2",
+      "studentId": "s12",
+      "message": "I want to get stronger in this subject before the next school year.",
+      "grade": 9,
+      "phone": "+995 555 01 20 40",
+      "status": "approved",
+      "createdAt": "2026-11-30T10:08:00.000Z"
+    },
+    {
+      "id": "a10",
+      "classId": "c3",
+      "studentId": "s6",
+      "message": "A friend recommended your lessons and the topics match what we study at school.",
+      "grade": 12,
+      "phone": "+995 555 01 14 98",
+      "status": "approved",
+      "createdAt": "2026-12-01T10:09:00.000Z"
+    },
+    {
+      "id": "a11",
+      "classId": "c3",
+      "studentId": "s10",
+      "message": "I find this topic difficult and would like regular practice.",
+      "grade": 12,
+      "phone": "+995 555 01 18 26",
+      "status": "pending",
+      "createdAt": "2026-12-02T10:10:00.000Z"
+    },
+    {
+      "id": "a12",
+      "classId": "c4",
+      "studentId": "s1",
+      "message": "The goal of this class is exactly what I need.",
+      "grade": 9,
+      "phone": "+995 555 01 09 63",
+      "status": "approved",
+      "createdAt": "2026-12-03T10:11:00.000Z"
+    },
+    {
+      "id": "a13",
+      "classId": "c4",
+      "studentId": "s2",
+      "message": "I want to get stronger in this subject before the next school year.",
+      "grade": 9,
+      "phone": "+995 555 01 10 70",
+      "status": "approved",
+      "createdAt": "2026-11-22T10:12:00.000Z"
+    },
+    {
+      "id": "a14",
+      "classId": "c4",
+      "studentId": "s5",
+      "message": "A friend recommended your lessons and the topics match what we study at school.",
+      "grade": 8,
+      "phone": "+995 555 01 13 91",
+      "status": "approved",
+      "createdAt": "2026-11-23T10:13:00.000Z"
+    },
+    {
+      "id": "a15",
+      "classId": "c4",
+      "studentId": "s12",
+      "message": "I find this topic difficult and would like regular practice.",
+      "grade": 9,
+      "phone": "+995 555 01 20 40",
+      "status": "pending",
+      "createdAt": "2026-11-24T10:14:00.000Z"
+    },
+    {
+      "id": "a16",
+      "classId": "c5",
+      "studentId": "s4",
+      "message": "The goal of this class is exactly what I need.",
+      "grade": 11,
+      "phone": "+995 555 01 12 84",
+      "status": "approved",
+      "createdAt": "2026-11-25T10:15:00.000Z"
+    },
+    {
+      "id": "a17",
+      "classId": "c5",
+      "studentId": "s9",
+      "message": "I want to get stronger in this subject before the next school year.",
+      "grade": 11,
+      "phone": "+995 555 01 17 19",
+      "status": "approved",
+      "createdAt": "2026-11-26T10:16:00.000Z"
+    },
+    {
+      "id": "a18",
+      "classId": "c5",
+      "studentId": "s3",
+      "message": "A friend recommended your lessons and the topics match what we study at school.",
+      "grade": 10,
+      "phone": "+995 555 01 11 77",
+      "status": "approved",
+      "createdAt": "2026-11-27T10:17:00.000Z"
+    },
+    {
+      "id": "a19",
+      "classId": "c6",
+      "studentId": "s5",
+      "message": "I find this topic difficult and would like regular practice.",
+      "grade": 8,
+      "phone": "+995 555 01 13 91",
+      "status": "approved",
+      "createdAt": "2026-11-28T10:18:00.000Z"
+    },
+    {
+      "id": "a20",
+      "classId": "c6",
+      "studentId": "s8",
+      "message": "The goal of this class is exactly what I need.",
+      "grade": 7,
+      "phone": "+995 555 01 16 12",
+      "status": "approved",
+      "createdAt": "2026-11-29T10:19:00.000Z"
+    },
+    {
+      "id": "a21",
+      "classId": "c6",
+      "studentId": "s11",
+      "message": "I want to get stronger in this subject before the next school year.",
+      "grade": 6,
+      "phone": "+995 555 01 19 33",
+      "status": "pending",
+      "createdAt": "2026-11-30T10:20:00.000Z"
+    },
+    {
+      "id": "a22",
+      "classId": "c7",
+      "studentId": "s4",
+      "message": "A friend recommended your lessons and the topics match what we study at school.",
+      "grade": 11,
+      "phone": "+995 555 01 12 84",
+      "status": "approved",
+      "createdAt": "2026-12-01T10:21:00.000Z"
+    },
+    {
+      "id": "a23",
+      "classId": "c7",
+      "studentId": "s9",
+      "message": "I find this topic difficult and would like regular practice.",
+      "grade": 11,
+      "phone": "+995 555 01 17 19",
+      "status": "approved",
+      "createdAt": "2026-12-02T10:22:00.000Z"
+    },
+    {
+      "id": "a24",
+      "classId": "c7",
+      "studentId": "s6",
+      "message": "The goal of this class is exactly what I need.",
+      "grade": 12,
+      "phone": "+995 555 01 14 98",
+      "status": "approved",
+      "createdAt": "2026-12-03T10:23:00.000Z"
+    },
+    {
+      "id": "a25",
+      "classId": "c8",
+      "studentId": "s8",
+      "message": "I want to get stronger in this subject before the next school year.",
+      "grade": 7,
+      "phone": "+995 555 01 16 12",
+      "status": "approved",
+      "createdAt": "2026-11-22T10:24:00.000Z"
+    },
+    {
+      "id": "a26",
+      "classId": "c8",
+      "studentId": "s11",
+      "message": "A friend recommended your lessons and the topics match what we study at school.",
+      "grade": 6,
+      "phone": "+995 555 01 19 33",
+      "status": "approved",
+      "createdAt": "2026-11-23T10:25:00.000Z"
+    },
+    {
+      "id": "a27",
+      "classId": "c8",
+      "studentId": "s5",
+      "message": "I find this topic difficult and would like regular practice.",
+      "grade": 8,
+      "phone": "+995 555 01 13 91",
+      "status": "approved",
+      "createdAt": "2026-11-24T10:26:00.000Z"
+    },
+    {
+      "id": "a28",
+      "classId": "c8",
+      "studentId": "s1",
+      "message": "The goal of this class is exactly what I need.",
+      "grade": 9,
+      "phone": "+995 555 01 09 63",
+      "status": "approved",
+      "createdAt": "2026-11-25T10:27:00.000Z"
+    },
+    {
+      "id": "a29",
+      "classId": "c9",
+      "studentId": "s3",
+      "message": "I want to get stronger in this subject before the next school year.",
+      "grade": 10,
+      "phone": "+995 555 01 11 77",
+      "status": "approved",
+      "createdAt": "2026-11-26T10:28:00.000Z"
+    },
+    {
+      "id": "a30",
+      "classId": "c9",
+      "studentId": "s7",
+      "message": "A friend recommended your lessons and the topics match what we study at school.",
+      "grade": 10,
+      "phone": "+995 555 01 15 05",
+      "status": "approved",
+      "createdAt": "2026-11-27T10:29:00.000Z"
+    },
+    {
+      "id": "a31",
+      "classId": "c9",
+      "studentId": "s1",
+      "message": "I find this topic difficult and would like regular practice.",
+      "grade": 9,
+      "phone": "+995 555 01 09 63",
+      "status": "pending",
+      "createdAt": "2026-11-28T10:30:00.000Z"
+    },
+    {
+      "id": "a32",
+      "classId": "c10",
+      "studentId": "s2",
+      "message": "The goal of this class is exactly what I need.",
+      "grade": 9,
+      "phone": "+995 555 01 10 70",
+      "status": "approved",
+      "createdAt": "2026-11-29T10:31:00.000Z"
+    },
+    {
+      "id": "a33",
+      "classId": "c10",
+      "studentId": "s12",
+      "message": "I want to get stronger in this subject before the next school year.",
+      "grade": 9,
+      "phone": "+995 555 01 20 40",
+      "status": "approved",
+      "createdAt": "2026-11-30T10:32:00.000Z"
+    },
+    {
+      "id": "a34",
+      "classId": "c11",
+      "studentId": "s6",
+      "message": "A friend recommended your lessons and the topics match what we study at school.",
+      "grade": 12,
+      "phone": "+995 555 01 14 98",
+      "status": "approved",
+      "createdAt": "2026-12-01T10:33:00.000Z"
+    },
+    {
+      "id": "a35",
+      "classId": "c11",
+      "studentId": "s10",
+      "message": "I find this topic difficult and would like regular practice.",
+      "grade": 12,
+      "phone": "+995 555 01 18 26",
+      "status": "approved",
+      "createdAt": "2026-12-02T10:34:00.000Z"
+    },
+    {
+      "id": "a36",
+      "classId": "c12",
+      "studentId": "s4",
+      "message": "The goal of this class is exactly what I need.",
+      "grade": 11,
+      "phone": "+995 555 01 12 84",
+      "status": "approved",
+      "createdAt": "2026-12-03T10:35:00.000Z"
+    },
+    {
+      "id": "a37",
+      "classId": "c12",
+      "studentId": "s9",
+      "message": "I want to get stronger in this subject before the next school year.",
+      "grade": 11,
+      "phone": "+995 555 01 17 19",
+      "status": "approved",
+      "createdAt": "2026-11-22T10:36:00.000Z"
+    },
+    {
+      "id": "a38",
+      "classId": "c13",
+      "studentId": "s10",
+      "message": "A friend recommended your lessons and the topics match what we study at school.",
+      "grade": 12,
+      "phone": "+995 555 01 18 26",
+      "status": "approved",
+      "createdAt": "2026-11-23T10:37:00.000Z"
+    },
+    {
+      "id": "a39",
+      "classId": "c14",
+      "studentId": "s5",
+      "message": "I find this topic difficult and would like regular practice.",
+      "grade": 8,
+      "phone": "+995 555 01 13 91",
+      "status": "approved",
+      "createdAt": "2026-11-24T10:38:00.000Z"
+    },
+    {
+      "id": "a40",
+      "classId": "c14",
+      "studentId": "s8",
+      "message": "The goal of this class is exactly what I need.",
+      "grade": 7,
+      "phone": "+995 555 01 16 12",
+      "status": "approved",
+      "createdAt": "2026-11-25T10:39:00.000Z"
+    },
+    {
+      "id": "a41",
+      "classId": "c15",
+      "studentId": "s6",
+      "message": "I want to get stronger in this subject before the next school year.",
+      "grade": 12,
+      "phone": "+995 555 01 14 98",
+      "status": "approved",
+      "createdAt": "2026-11-26T10:40:00.000Z"
+    },
+    {
+      "id": "a42",
+      "classId": "c15",
+      "studentId": "s10",
+      "message": "A friend recommended your lessons and the topics match what we study at school.",
+      "grade": 12,
+      "phone": "+995 555 01 18 26",
+      "status": "approved",
+      "createdAt": "2026-11-27T10:41:00.000Z"
+    },
+    {
+      "id": "a43",
+      "classId": "c16",
+      "studentId": "s7",
+      "message": "I find this topic difficult and would like regular practice.",
+      "grade": 10,
+      "phone": "+995 555 01 15 05",
+      "status": "approved",
+      "createdAt": "2026-11-28T10:42:00.000Z"
+    },
+    {
+      "id": "a44",
+      "classId": "c16",
+      "studentId": "s3",
+      "message": "The goal of this class is exactly what I need.",
+      "grade": 10,
+      "phone": "+995 555 01 11 77",
+      "status": "rejected",
+      "createdAt": "2026-11-29T10:43:00.000Z"
+    }
+  ],
+  "sponsorships": [
+    {
+      "id": "sp1",
+      "businessId": "b1",
+      "teacherId": "t4",
+      "status": "accepted",
+      "message": "We would like to support your teaching and show our name on your profile.",
+      "createdAt": "2026-11-25T09:00:00.000Z"
+    },
+    {
+      "id": "sp2",
+      "businessId": "b4",
+      "teacherId": "t4",
+      "status": "accepted",
+      "message": "We would like to support your teaching and show our name on your profile.",
+      "createdAt": "2026-11-25T09:01:00.000Z"
+    },
+    {
+      "id": "sp3",
+      "businessId": "b4",
+      "teacherId": "t1",
+      "status": "accepted",
+      "message": "We would like to support your teaching and show our name on your profile.",
+      "createdAt": "2026-11-25T09:02:00.000Z"
+    },
+    {
+      "id": "sp4",
+      "businessId": "b2",
+      "teacherId": "t8",
+      "status": "accepted",
+      "message": "We would like to support your teaching and show our name on your profile.",
+      "createdAt": "2026-11-25T09:03:00.000Z"
+    },
+    {
+      "id": "sp5",
+      "businessId": "b2",
+      "teacherId": "t6",
+      "status": "accepted",
+      "message": "We would like to support your teaching and show our name on your profile.",
+      "createdAt": "2026-11-25T09:04:00.000Z"
+    },
+    {
+      "id": "sp6",
+      "businessId": "b5",
+      "teacherId": "t7",
+      "status": "accepted",
+      "message": "We would like to support your teaching and show our name on your profile.",
+      "createdAt": "2026-11-25T09:05:00.000Z"
+    },
+    {
+      "id": "sp7",
+      "businessId": "b5",
+      "teacherId": "t5",
+      "status": "accepted",
+      "message": "We would like to support your teaching and show our name on your profile.",
+      "createdAt": "2026-11-25T09:06:00.000Z"
+    },
+    {
+      "id": "sp8",
+      "businessId": "b1",
+      "teacherId": "t2",
+      "status": "accepted",
+      "message": "We would like to support your teaching and show our name on your profile.",
+      "createdAt": "2026-11-25T09:07:00.000Z"
+    },
+    {
+      "id": "sp9",
+      "businessId": "b2",
+      "teacherId": "t1",
+      "status": "pending",
+      "message": "We would like to support your teaching and show our name on your profile.",
+      "createdAt": "2026-11-25T09:08:00.000Z"
+    },
+    {
+      "id": "sp10",
+      "businessId": "b3",
+      "teacherId": "t3",
+      "status": "pending",
+      "message": "We would like to support your teaching and show our name on your profile.",
+      "createdAt": "2026-11-25T09:09:00.000Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "teacherId": "t1",
+      "studentId": "s1",
+      "senderId": "s1",
+      "text": "Hello! Do I need a special notebook for the algebra class?",
+      "read": true,
+      "createdAt": "2026-12-04T12:00:00.000Z"
+    },
+    {
+      "id": "m2",
+      "teacherId": "t1",
+      "studentId": "s1",
+      "senderId": "t1",
+      "text": "Any squared notebook is fine. Please bring a ruler as well.",
+      "read": true,
+      "createdAt": "2026-12-04T12:07:00.000Z"
+    },
+    {
+      "id": "m3",
+      "teacherId": "t1",
+      "studentId": "s1",
+      "senderId": "s1",
+      "text": "Great, thank you. See you on Monday.",
+      "read": false,
+      "createdAt": "2026-12-04T12:14:00.000Z"
+    },
+    {
+      "id": "m4",
+      "teacherId": "t1",
+      "studentId": "s2",
+      "senderId": "t1",
+      "text": "Welcome to the class, Elene. Tell me which topics feel hardest so far.",
+      "read": true,
+      "createdAt": "2026-12-04T12:21:00.000Z"
+    },
+    {
+      "id": "m5",
+      "teacherId": "t4",
+      "studentId": "s8",
+      "senderId": "s8",
+      "text": "Can I use a laptop with Windows?",
+      "read": true,
+      "createdAt": "2026-12-04T12:28:00.000Z"
+    },
+    {
+      "id": "m6",
+      "teacherId": "t4",
+      "studentId": "s8",
+      "senderId": "t4",
+      "text": "Yes. We will install everything together in the first lesson.",
+      "read": true,
+      "createdAt": "2026-12-04T12:35:00.000Z"
+    }
+  ]
+}

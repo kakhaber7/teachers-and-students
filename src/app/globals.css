@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-noto), system-ui, sans-serif;
+  --color-ink: #16283a;
+  --color-muted: #51626f;
+  --color-line: #d7e0e6;
+  --color-page: #f5f8f9;
+  --color-brand: #0b655d;
+  --color-brand-dark: #084c46;
+  --color-brand-soft: #e0f0ee;
+  --color-danger: #a32b22;
+  --color-danger-soft: #fbeae8;
+  --color-wait: #7a5200;
+  --color-wait-soft: #fbf0d9;
+}
+
+@layer base {
+  body {
+    @apply bg-page text-ink antialiased;
+  }
+  h1 {
+    @apply text-2xl font-bold text-balance sm:text-3xl;
+  }
+  h2 {
+    @apply text-lg font-bold;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-lg border border-line bg-white p-5;
+  }
+  .btn {
+    @apply inline-flex min-h-10 items-center justify-center rounded-md border border-transparent bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-60;
+  }
+  .btn-quiet {
+    @apply border-line bg-white text-ink hover:border-brand hover:bg-white hover:text-brand;
+  }
+  .btn-danger {
+    @apply border-line bg-white text-danger hover:border-danger hover:bg-danger-soft;
+  }
+  .input {
+    @apply min-h-10 w-full rounded-md border border-[#8fa0ac] bg-white px-3 py-2 text-base font-normal sm:text-sm;
+  }
+  .link {
+    @apply font-semibold text-brand underline-offset-4 hover:underline;
+  }
+  .empty {
+    @apply rounded-lg border border-dashed border-line p-6 text-sm text-muted;
+  }
+}
