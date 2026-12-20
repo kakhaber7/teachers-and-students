@@ -10,7 +10,7 @@ function Feedback({ state }: { state: FormState }) {
   return (
     <div aria-live="polite" className="text-sm *:mb-3 *:rounded-md *:px-3 *:py-2">
       {state.error && <p className="bg-danger-soft text-danger">{state.error}</p>}
-      {state.ok && <p className="bg-brand-soft text-brand-dark">{state.ok}</p>}
+      {state.ok && <p className="bg-done-soft text-done">{state.ok}</p>}
     </div>
   );
 }

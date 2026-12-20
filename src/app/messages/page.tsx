@@ -18,7 +18,7 @@ export default async function MessagesPage() {
         <ul className="card divide-y divide-line p-0">
           {conversations.map(({ partner, last, unread }) => (
             <li key={partner.id}>
-              <Link href={`/messages/${partner.id}`} className="flex items-center justify-between gap-4 p-4 hover:bg-page">
+              <Link href={`/messages/${partner.id}`} className="flex items-center justify-between gap-4 p-4 hover:bg-tint">
                 <span className="min-w-0">
                   <span className="block font-semibold">{partner.name}</span>
                   <span className="block truncate text-sm text-muted">{last?.text ?? t.chat.noMessages}</span>

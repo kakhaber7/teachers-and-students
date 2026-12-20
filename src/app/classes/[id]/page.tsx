@@ -6,7 +6,7 @@ import { ActionForm } from "@/components/action-form";
 import { ApplyBar } from "@/components/apply-bar";
 import { Field, GradeSelect } from "@/components/fields";
 import { CheckIcon } from "@/components/icons";
-import { priceLabel, Seats, Sponsors } from "@/components/ui";
+import { enamel, priceLabel, Seats, Sponsors, SubjectMark } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth";
 import { formatDate, isPast, localDate } from "@/lib/dates";
 import { getApplication, getClass, type ClassView } from "@/lib/db";
@@ -65,7 +65,7 @@ function ApplyPanel({ state, user, application, view, t, locale }: {
             {t.apply.sentTo(teacher.name, formatDate(localDate(application!.createdAt), locale, "long"))}
           </p>
           <h3 className="mt-5 text-sm font-bold">{t.apply.nextTitle}</h3>
-          <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm marker:font-semibold marker:text-brand">
+          <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm marker:font-semibold marker:text-(--c)">
             <li>{t.apply.nextDecision}</li>
             <li>{t.apply.nextApproved}</li>
           </ol>
@@ -159,10 +159,12 @@ export default async function ClassPage({ params }: Props) {
   ];
 
   return (
-    <div className="grid items-start gap-8 lg:grid-cols-[1fr_22rem]">
+    <div style={enamel(teacher.subject)} className="grid items-start gap-8 lg:grid-cols-[1fr_22rem]">
       <div className="min-w-0">
-        <p className="text-sm text-muted">{t.subjects[teacher.subject]}, {t.cls.grade(cls.grade)}</p>
-        <h1 className="mt-1">{cls.title}</h1>
+        <SubjectMark subject={teacher.subject} t={t}>
+          <span className="font-normal text-muted"> · {t.cls.grade(cls.grade)}</span>
+        </SubjectMark>
+        <h1 className="mt-2">{cls.title}</h1>
         <p className="mt-2">
           {t.cls.taughtBy}: <Link href={`/teachers/${teacher.id}`} className="link">{teacher.name}</Link>
         </p>
@@ -181,9 +183,9 @@ export default async function ClassPage({ params }: Props) {
           <Seats active={active} capacity={cls.capacity} t={t} />
         </div>
 
-        <div className="mt-8 rounded-lg bg-brand-soft p-5">
-          <h2 className="text-sm text-brand-dark">{t.cls.goal}</h2>
-          <p className="mt-1 text-xl font-bold text-balance">{cls.goal}</p>
+        <div className="wash mt-8 rounded-lg border-[1.5px] border-gold-deep p-5">
+          <h2>{t.cls.goal}</h2>
+          <p className="mt-2 text-lg font-semibold text-balance">{cls.goal}</p>
         </div>
 
         <h2 className="mt-8">{t.cls.about}</h2>
@@ -192,7 +194,7 @@ export default async function ClassPage({ params }: Props) {
         <div className="mt-8 grid gap-8 sm:grid-cols-2">
           <section>
             <h2>{t.cls.topics}</h2>
-            <ul className="mt-2 list-disc space-y-1.5 pl-5 marker:text-brand">
+            <ul className="mt-2 list-disc space-y-1.5 pl-5 marker:text-(--c)">
               {cls.topics.map((topic, i) => <li key={i}>{topic}</li>)}
             </ul>
           </section>

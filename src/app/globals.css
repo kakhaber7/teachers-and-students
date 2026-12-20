@@ -1,22 +1,48 @@
 @import "tailwindcss";
 
+/*
+ * Georgian enamel: a cobalt shell with a gold wire rule, a warm light ground,
+ * and one fired enamel colour per subject. Gold is wire only, never text.
+ */
 @theme {
   --font-sans: var(--font-noto), system-ui, sans-serif;
-  --color-ink: #16283a;
-  --color-muted: #51626f;
-  --color-line: #d7e0e6;
-  --color-page: #f5f8f9;
-  --color-brand: #0b655d;
-  --color-brand-dark: #084c46;
-  --color-brand-soft: #e0f0ee;
+  --font-serif: var(--font-noto-serif), Georgia, serif;
+
+  /* One neutral ramp, tinted toward cobalt. */
+  --color-page: #f6f4ee;
+  --color-tint: #eeece5;
+  --color-line: #d6d7de;
+  --color-edge: #858ea6;
+  --color-muted: #4f5874;
+  --color-ink: #141c3a;
+
+  --color-brand: #1d2f6f;
+  --color-brand-dark: #14224f;
+  --color-brand-soft: #e6e9f4;
+  --color-on-brand: #c9d2f0;
+  --color-gold: #c9a227;
+  --color-gold-deep: #a5831a;
+
   --color-danger: #a32b22;
   --color-danger-soft: #fbeae8;
   --color-wait: #7a5200;
   --color-wait-soft: #fbf0d9;
+  --color-done: #1f6b43;
+  --color-done-soft: #e3f1e8;
 }
 
 :root {
   --tab-bar: 0px;
+
+  /* Subject enamels, read through --c. Each passes 4.5:1 on white, so it can also colour text. */
+  --color-math: #0b7375;
+  --color-physics: #b3263e;
+  --color-chemistry: #b4531a;
+  --color-biology: #1f66a8;
+  --color-english: #2f7d4f;
+  --color-georgian: #8b1e5c;
+  --color-history: #6f6414;
+  --color-programming: #6a3fa0;
 }
 
 /* Signed-in people have a bar at the bottom on phones. Keep everything else above it. */
@@ -45,6 +71,9 @@
   html {
     /* A focused field or jump target never hides under the bars at the bottom. */
     scroll-padding-block: 1rem calc(var(--tab-bar) + 1rem);
+    scrollbar-color: var(--color-edge) var(--color-page);
+    accent-color: var(--color-brand);
+    caret-color: var(--color-brand);
   }
   ::selection {
     @apply bg-brand text-white;
@@ -53,13 +82,17 @@
     @apply bg-page text-ink antialiased;
   }
   h1 {
-    @apply text-2xl font-bold text-balance sm:text-3xl;
+    @apply font-serif text-3xl leading-tight font-bold tracking-[-0.01em] text-balance sm:text-4xl;
   }
   h2 {
-    @apply text-lg font-bold;
+    @apply font-serif text-xl leading-snug font-bold;
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-brand;
+  }
+  /* On the cobalt shell the ring is gold wire. */
+  .shell :focus-visible:not([popover] *) {
+    @apply outline-gold;
   }
   button:not(:disabled),
   select {
@@ -75,18 +108,39 @@
     @apply inline-flex min-h-10 items-center justify-center rounded-md border border-transparent bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-60 aria-disabled:cursor-progress;
   }
   .btn-quiet {
-    @apply border-line bg-white text-ink hover:border-brand hover:bg-white hover:text-brand;
+    @apply border-edge bg-white text-ink hover:border-brand hover:bg-brand-soft hover:text-brand;
   }
   .btn-danger {
     @apply border-line bg-white text-danger hover:border-danger hover:bg-danger-soft;
   }
+  /* The one button on the cobalt shell: white, rimmed in gold wire. */
+  .btn-gold {
+    @apply border-2 border-gold bg-white text-ink hover:bg-brand-soft;
+  }
   .input {
-    @apply min-h-10 w-full rounded-md border border-[#748794] bg-white px-3 py-2 text-base font-normal placeholder:text-muted aria-invalid:border-danger aria-invalid:bg-danger-soft sm:text-sm;
+    @apply min-h-10 w-full rounded-md border border-edge bg-white px-3 py-2 text-base font-normal placeholder:text-muted hover:border-brand aria-invalid:border-danger aria-invalid:bg-danger-soft sm:text-sm;
   }
   .link {
-    @apply font-semibold text-brand underline-offset-4 hover:underline;
+    @apply font-semibold text-brand underline decoration-gold decoration-2 underline-offset-4 hover:decoration-brand;
   }
   .empty {
-    @apply rounded-lg border border-dashed border-line p-6 text-sm text-muted;
+    @apply rounded-lg border border-dashed border-edge bg-white/60 p-6 text-sm text-muted;
+  }
+  /*
+   * An enamel cell: a gold-wire square fired in the subject colour (--c).
+   * Used for subject marks and seats, so it reads the same everywhere.
+   */
+  .cell {
+    @apply inline-block size-3.5 shrink-0 rounded-[3px] border-[1.5px] border-gold-deep bg-white;
+  }
+  .cell-fired {
+    background-color: var(--c, var(--color-brand));
+  }
+  /* A light wash of the subject colour, for timetable blocks. */
+  .wash {
+    background-color: color-mix(in oklab, var(--c, var(--color-brand)) 10%, white);
+  }
+  .wash:hover {
+    background-color: color-mix(in oklab, var(--c, var(--color-brand)) 18%, white);
   }
 }

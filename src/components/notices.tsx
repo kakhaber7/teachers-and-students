@@ -29,7 +29,7 @@ export function Notices({ children }: { children: React.ReactNode }) {
         <div
           ref={box}
           tabIndex={-1}
-          className="notice-in mt-6 flex items-start gap-3 rounded-lg bg-brand-soft p-4 text-brand-dark"
+          className="notice-in mt-6 flex items-start gap-3 rounded-lg bg-done-soft p-4 text-done"
         >
           <CheckIcon />
           <p>

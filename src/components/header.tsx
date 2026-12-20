@@ -8,7 +8,7 @@ import { getI18n } from "@/lib/i18n";
 
 function Logo() {
   return (
-    <svg aria-hidden viewBox="0 0 32 20" className="h-5 w-8 text-brand" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+    <svg aria-hidden viewBox="0 0 32 20" className="h-5 w-8 text-gold" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
       <path d="M1.5 17h29M4 17C6 3 26 3 28 17M11 17V8.2M16 17V6.8M21 17V8.2" />
     </svg>
   );
@@ -18,7 +18,7 @@ function Logo() {
 function Badge({ count, label }: { count: number; label: string }) {
   if (count === 0) return null;
   return (
-    <span className="relative inline-block min-w-5 rounded-full bg-brand px-1.5 text-center text-xs leading-5 font-semibold text-white tabular-nums">
+    <span className="relative inline-block min-w-5 rounded-full bg-gold px-1.5 text-center text-xs leading-5 font-bold text-ink tabular-nums">
       {count}
       <span className="sr-only"> {label}</span>
     </span>
@@ -42,16 +42,16 @@ export async function Header() {
 
   const pendingBadge = pending > 0 && <Badge count={pending} label={t.nav.waiting} />;
   const unreadBadge = unread > 0 && <Badge count={unread} label={t.chat.unread} />;
-  const menuItem = "flex min-h-11 w-full items-center rounded-md px-3 font-semibold hover:bg-page";
+  const menuItem = "flex min-h-11 w-full items-center rounded-md px-3 font-semibold hover:bg-tint";
 
   return (
     <>
-      <header className="border-b border-line bg-white">
-        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-white focus:p-3">
+      <header className="shell border-b-[3px] border-gold bg-brand text-white">
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-white focus:p-3 focus:text-ink">
           {t.nav.skip}
         </a>
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 px-4 pt-2 max-sm:pb-2 lg:pb-2">
-          <Link href="/" className="flex items-center gap-2 py-2 text-lg font-bold">
+          <Link href="/" className="flex items-center gap-2.5 py-2 font-serif text-xl font-bold">
             <Logo />
             TutorBridge
           </Link>
@@ -74,7 +74,7 @@ export async function Header() {
               </PhoneMenu>
             </div>
           ) : (
-            <Link href="/signup" className="btn ml-auto sm:hidden">{t.nav.signup}</Link>
+            <Link href="/signup" className="btn btn-gold ml-auto sm:hidden">{t.nav.signup}</Link>
           )}
 
           <nav
@@ -98,7 +98,7 @@ export async function Header() {
               <>
                 <span className="flex sm:hidden"><NavLink href="/login">{t.nav.login}</NavLink></span>
                 <form action={setLocale} className="ml-auto sm:hidden">
-                  <button name="locale" value={other} aria-label={otherName} className="px-1 py-2 text-sm font-semibold text-muted">
+                  <button name="locale" value={other} aria-label={otherName} className="px-1 py-2 text-sm font-semibold text-on-brand hover:text-white">
                     {other === "ka" ? "ქა" : "EN"}
                   </button>
                 </form>
@@ -108,18 +108,18 @@ export async function Header() {
 
           <div className="ml-auto flex items-center gap-4 text-sm font-semibold max-sm:hidden">
             <form action={setLocale}>
-              <button name="locale" value={other} lang={other} className="py-2 text-muted hover:text-ink">
+              <button name="locale" value={other} lang={other} className="py-2 text-on-brand hover:text-white">
                 {otherName}
               </button>
             </form>
             {user ? (
               <form action={logout}>
-                <button className="py-2 text-muted hover:text-ink">{t.nav.logout}</button>
+                <button className="py-2 text-on-brand hover:text-white">{t.nav.logout}</button>
               </form>
             ) : (
               <>
-                <Link href="/login" className="py-2 hover:text-brand">{t.nav.login}</Link>
-                <Link href="/signup" className="btn">{t.nav.signup}</Link>
+                <Link href="/login" className="py-2 hover:text-on-brand">{t.nav.login}</Link>
+                <Link href="/signup" className="btn btn-gold">{t.nav.signup}</Link>
               </>
             )}
           </div>
@@ -129,7 +129,7 @@ export async function Header() {
       {user && (
         <nav
           aria-label={t.nav.main}
-          className="tab-bar fixed inset-x-0 bottom-0 z-20 flex h-16 border-t border-line bg-white px-1 sm:hidden"
+          className="tab-bar shell fixed inset-x-0 bottom-0 z-20 flex h-16 border-t-[3px] border-gold bg-brand px-1 sm:hidden"
         >
           <TabLink href="/dashboard" icon={<HomeIcon />} badge={pendingBadge}>{t.nav.dashboard}</TabLink>
           {canChat ? (

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { offerSponsorship } from "@/app/actions/classes";
 import { ActionForm } from "@/components/action-form";
 import { Field } from "@/components/fields";
-import { CardGrid, ClassCard, Section, Sponsors } from "@/components/ui";
+import { CardGrid, ClassCard, enamel, Section, Sponsors, SubjectMark } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth";
 import { getTeacher, listClasses, listSponsorshipsForBusiness } from "@/lib/db";
 import { getI18n } from "@/lib/i18n";
@@ -50,9 +50,11 @@ export default async function TeacherPage({ params }: Props) {
   return (
     <>
       <div className="grid items-start gap-8 lg:grid-cols-[1fr_22rem]">
-        <div>
-          <p className="text-sm text-muted">{t.subjects[teacher.subject]}, {teacher.city}</p>
-          <h1 className="mt-1">{teacher.name}</h1>
+        <div style={enamel(teacher.subject)}>
+          <SubjectMark subject={teacher.subject} t={t}>
+            <span className="font-normal text-muted"> · {teacher.city}</span>
+          </SubjectMark>
+          <h1 className="mt-2">{teacher.name}</h1>
           <p className="mt-2 text-muted">{t.teacher.experience(teacher.experienceYears)}</p>
           <p className="mt-5 max-w-prose whitespace-pre-line">{teacher.bio}</p>
           <div className="mt-5"><Sponsors sponsors={sponsors} t={t} /></div>

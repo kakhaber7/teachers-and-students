@@ -70,7 +70,7 @@ export function Chat({ partnerId, myId, initial, labels }: {
             <div key={message.id} className={`flex flex-col ${mine ? "items-end" : "items-start"}`}>
               <p
                 className={`max-w-[80%] rounded-lg px-3 py-2 text-sm wrap-anywhere whitespace-pre-wrap ${
-                  mine ? "bg-brand text-white" : "bg-page"
+                  mine ? "bg-brand text-white" : "bg-tint"
                 }`}
               >
                 {message.text}

@@ -15,7 +15,7 @@ export function NavLink({ href, children }: { href: string; children: React.Reac
     <Link
       href={href}
       aria-current={useIsCurrent(href) ? "page" : undefined}
-      className="flex items-center border-b-2 border-transparent py-2 text-sm font-semibold whitespace-nowrap text-muted hover:text-ink aria-[current=page]:border-brand aria-[current=page]:text-ink"
+      className="flex items-center border-b-2 border-transparent py-2 text-sm font-semibold whitespace-nowrap text-on-brand hover:text-white aria-[current=page]:border-gold aria-[current=page]:text-white"
     >
       {children}
     </Link>
@@ -33,7 +33,7 @@ export function TabLink({ href, icon, badge, children }: {
     <Link
       href={href}
       aria-current={useIsCurrent(href) ? "page" : undefined}
-      className="flex min-w-0 flex-auto flex-col items-center justify-center gap-0.5 text-muted aria-[current=page]:text-brand"
+      className="flex min-w-0 flex-auto flex-col items-center justify-center gap-0.5 text-on-brand aria-[current=page]:text-white aria-[current=page]:[&_svg]:text-gold"
     >
       <span className="relative">
         {icon}

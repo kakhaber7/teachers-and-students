@@ -28,10 +28,10 @@ export default async function ClassesPage({ searchParams }: {
     <>
       <h1 className="mb-6">{t.nav.classes}</h1>
       {/* The key resets the fields when the filters are cleared. */}
-      <Form action="/classes" key={JSON.stringify(filter)} className="card mb-8 grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_auto]">
-        <Field label={t.filters.search}>
+      <Form action="/classes" key={JSON.stringify(filter)} className="card mb-8 grid grid-cols-2 items-end gap-3 sm:gap-4 lg:grid-cols-[2fr_1fr_1fr_1fr_auto]">
+        <div className="col-span-2 lg:col-span-1"><Field label={t.filters.search}>
           <input name="q" type="search" className="input" placeholder={t.filters.classPlaceholder} defaultValue={filter.q} />
-        </Field>
+        </Field></div>
         <Field label={t.filters.subject}>
           <SubjectSelect labels={t.subjects} anyLabel={t.filters.any} defaultValue={filter.subject} />
         </Field>
@@ -45,7 +45,7 @@ export default async function ClassesPage({ searchParams }: {
           </select>
         </Field>
         <button className="btn">{t.filters.apply}</button>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm sm:col-span-2 lg:col-span-5">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm col-span-2 lg:col-span-5">
           <label className="flex items-center gap-2">
             <input type="checkbox" name="available" value="1" defaultChecked={filter.available} className="size-4 accent-brand" />
             {t.filters.available}

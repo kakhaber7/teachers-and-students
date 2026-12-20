@@ -4,6 +4,7 @@ import { requireUser } from "@/lib/auth";
 import { addDays, compareLessons, formatDate, isValidDate, startOfWeek, today } from "@/lib/dates";
 import { listApplicationsForStudent, listClasses } from "@/lib/db";
 import { getI18n } from "@/lib/i18n";
+import { enamel } from "@/components/ui";
 
 export default async function TimetablePage({ searchParams }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -47,17 +48,20 @@ export default async function TimetablePage({ searchParams }: {
       <ol className="grid overflow-hidden rounded-lg border border-line bg-white max-lg:divide-y lg:grid-cols-7 lg:divide-x divide-line">
         {days.map((day) => (
           <li key={day} className="p-3 lg:min-h-64">
-            <h2 className={`mb-3 text-sm ${day === now ? "text-brand" : "text-muted"}`}>
+            <h2 className={`mb-3 font-sans text-sm ${day === now ? "text-brand underline decoration-gold decoration-2 underline-offset-4" : "text-muted"}`}>
               {formatDate(day, locale)}
             </h2>
             <ul className="grid gap-2">
               {lessons.filter((lesson) => lesson.date === day).map(({ time, view }) => (
-                <li key={view.cls.id + time}>
+                <li key={view.cls.id + time} style={enamel(view.teacher.subject)}>
                   <Link
                     href={user.role === "teacher" ? `/dashboard/classes/${view.cls.id}` : `/classes/${view.cls.id}`}
-                    className="block rounded-md bg-brand-soft p-2.5 text-sm hover:bg-[#cfe6e3]"
+                    className="wash block rounded-md border border-(--c)/25 p-2.5 text-sm transition-colors"
                   >
-                    <span className="block font-bold tabular-nums">{time}</span>
+                    <span className="flex items-center gap-1.5 font-bold tabular-nums">
+                      <span aria-hidden className="cell cell-fired size-3" />
+                      {time}
+                    </span>
                     <span className="block font-semibold wrap-anywhere">{view.cls.title}</span>
                     <span className="mt-1 block text-xs text-muted">
                       {t.cls.minutes(view.cls.durationMinutes)},{" "}

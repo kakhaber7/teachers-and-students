@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T00:00:00Z",
+  "title": "Design System: TutorBridge",
+  "extensions": {
+    "colorMeta": {
+      "page": { "role": "neutral", "displayName": "Paper Ground", "canonical": "#f6f4ee", "tonalRamp": ["#26241f", "#45423a", "#66625a", "#8a867c", "#ada99f", "#cfccc2", "#e8e5dc", "#f6f4ee"] },
+      "tint": { "role": "neutral", "displayName": "Tint", "canonical": "#eeece5", "tonalRamp": ["#25241f", "#434139", "#625f56", "#85827a", "#a8a59c", "#c9c6be", "#e0ded6", "#eeece5"] },
+      "line": { "role": "neutral", "displayName": "Line", "canonical": "#d6d7de", "tonalRamp": ["#1e2030", "#373a4c", "#55586a", "#75788a", "#9799a9", "#b8bac6", "#d6d7de", "#eeeff2"] },
+      "edge": { "role": "neutral", "displayName": "Edge", "canonical": "#858ea6", "tonalRamp": ["#1a1f2e", "#2f3649", "#474f67", "#636c86", "#858ea6", "#a6adc0", "#c8cdda", "#ebedf2"] },
+      "muted": { "role": "neutral", "displayName": "Muted Ink", "canonical": "#4f5874", "tonalRamp": ["#1a1e2c", "#2f3549", "#4f5874", "#6a7390", "#8a92ab", "#aab0c4", "#cbd0dc", "#eceef3"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#141c3a", "tonalRamp": ["#141c3a", "#26305a", "#3c4678", "#565f92", "#7a82ad", "#a1a7c7", "#c8cce0", "#eceef6"] },
+      "surface": { "role": "neutral", "displayName": "White", "canonical": "#ffffff", "tonalRamp": ["#262626", "#474747", "#6b6b6b", "#8f8f8f", "#b3b3b3", "#d6d6d6", "#efefef", "#ffffff"] },
+      "brand": { "role": "primary", "displayName": "Cobalt Enamel", "canonical": "#1d2f6f", "tonalRamp": ["#0f1a3f", "#14224f", "#1d2f6f", "#344a95", "#5a6fb6", "#8a9bd2", "#c9d2f0", "#e6e9f4"] },
+      "brand-dark": { "role": "primary", "displayName": "Deep Cobalt", "canonical": "#14224f", "tonalRamp": ["#0f1a3f", "#14224f", "#1d2f6f", "#344a95", "#5a6fb6", "#8a9bd2", "#c9d2f0", "#e6e9f4"] },
+      "brand-soft": { "role": "primary", "displayName": "Cobalt Wash", "canonical": "#e6e9f4", "tonalRamp": ["#0f1a3f", "#14224f", "#1d2f6f", "#344a95", "#5a6fb6", "#8a9bd2", "#c9d2f0", "#e6e9f4"] },
+      "on-brand": { "role": "primary", "displayName": "Cobalt Mist", "canonical": "#c9d2f0", "tonalRamp": ["#0f1a3f", "#14224f", "#1d2f6f", "#344a95", "#5a6fb6", "#8a9bd2", "#c9d2f0", "#e6e9f4"] },
+      "gold": { "role": "secondary", "displayName": "Gold Wire", "canonical": "#c9a227", "tonalRamp": ["#2e2506", "#4f400c", "#7a6211", "#a5831a", "#c9a227", "#dcbf5e", "#ecdba0", "#f8f1da"] },
+      "gold-deep": { "role": "secondary", "displayName": "Deep Gold Wire", "canonical": "#a5831a", "tonalRamp": ["#2e2506", "#4f400c", "#7a6211", "#a5831a", "#c9a227", "#dcbf5e", "#ecdba0", "#f8f1da"] },
+      "danger": { "role": "status", "displayName": "Danger", "canonical": "#a32b22", "tonalRamp": ["#2e0c09", "#561813", "#7d221b", "#a32b22", "#c75a51", "#dc8e88", "#efc4c0", "#fbeae8"] },
+      "danger-soft": { "role": "status", "displayName": "Danger Soft", "canonical": "#fbeae8", "tonalRamp": ["#2e0c09", "#561813", "#7d221b", "#a32b22", "#c75a51", "#dc8e88", "#efc4c0", "#fbeae8"] },
+      "wait": { "role": "status", "displayName": "Waiting", "canonical": "#7a5200", "tonalRamp": ["#2a1c00", "#4d3400", "#7a5200", "#a06d0d", "#c28f3a", "#d9b36f", "#ecd6a8", "#fbf0d9"] },
+      "wait-soft": { "role": "status", "displayName": "Waiting Soft", "canonical": "#fbf0d9", "tonalRamp": ["#2a1c00", "#4d3400", "#7a5200", "#a06d0d", "#c28f3a", "#d9b36f", "#ecd6a8", "#fbf0d9"] },
+      "done": { "role": "status", "displayName": "Done", "canonical": "#1f6b43", "tonalRamp": ["#0a2416", "#144529", "#1f6b43", "#348a5c", "#5ea883", "#8fc5a8", "#c2e0cf", "#e3f1e8"] },
+      "done-soft": { "role": "status", "displayName": "Done Soft", "canonical": "#e3f1e8", "tonalRamp": ["#0a2416", "#144529", "#1f6b43", "#348a5c", "#5ea883", "#8fc5a8", "#c2e0cf", "#e3f1e8"] },
+      "math": { "role": "tertiary", "displayName": "Maths Teal", "canonical": "#0b7375", "tonalRamp": ["#042526", "#074a4b", "#0b7375", "#2a9496", "#5bb2b3", "#8fcdce", "#c3e6e6", "#e7f4f4"] },
+      "physics": { "role": "tertiary", "displayName": "Physics Crimson", "canonical": "#b3263e", "tonalRamp": ["#330a11", "#5e1220", "#8a1b2f", "#b3263e", "#cc5768", "#de8c98", "#efc3c9", "#fae9eb"] },
+      "chemistry": { "role": "tertiary", "displayName": "Chemistry Orange", "canonical": "#b4531a", "tonalRamp": ["#331708", "#5e2b0e", "#8a3f14", "#b4531a", "#cc7a4a", "#dfa37f", "#efcdb9", "#faece4"] },
+      "biology": { "role": "tertiary", "displayName": "Biology Blue", "canonical": "#1f66a8", "tonalRamp": ["#091d30", "#123a5e", "#1a5087", "#1f66a8", "#4f8ac2", "#85b0d8", "#bdd5eb", "#e6eff8"] },
+      "english": { "role": "tertiary", "displayName": "English Green", "canonical": "#2f7d4f", "tonalRamp": ["#0d2517", "#1a472d", "#25623e", "#2f7d4f", "#5a9c75", "#8cbea0", "#c1dccb", "#e7f2eb"] },
+      "georgian": { "role": "tertiary", "displayName": "Georgian Wine", "canonical": "#8b1e5c", "tonalRamp": ["#2b0a1d", "#4f1235", "#6d1848", "#8b1e5c", "#b0507f", "#cd88aa", "#e6c0d3", "#f7e8ef"] },
+      "history": { "role": "tertiary", "displayName": "History Olive-Gold", "canonical": "#6f6414", "tonalRamp": ["#221f06", "#3f390b", "#57500f", "#6f6414", "#948a3f", "#b8b076", "#d9d4b0", "#f2f0e2"] },
+      "programming": { "role": "tertiary", "displayName": "Programming Violet", "canonical": "#6a3fa0", "tonalRamp": ["#1f1230", "#3a2260", "#523080", "#6a3fa0", "#8d6abb", "#b198d3", "#d6c9e9", "#f0ebf7"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The home page title only; 2.25rem on phones." },
+      "headline": { "displayName": "Headline", "purpose": "Every page h1; 1.875rem on phones." },
+      "title": { "displayName": "Title", "purpose": "h2 section titles, card titles, the wordmark." },
+      "body": { "displayName": "Body", "purpose": "Card text, buttons and nav links (600)." },
+      "lead": { "displayName": "Lead", "purpose": "Home intro and a class's goal." },
+      "label": { "displayName": "Label", "purpose": "Status pills, badges, sponsor lines." }
+    },
+    "shadows": [
+      { "name": "card-lift", "value": "0 6px 18px -8px rgb(20 28 58 / 0.25)", "purpose": "Class and teacher cards on hover, with a gold border." },
+      { "name": "menu-float", "value": "0 10px 15px -3px rgb(20 28 58 / 0.1), 0 4px 6px -4px rgb(20 28 58 / 0.1)", "purpose": "The phone popover menu only." }
+    ],
+    "motion": [
+      { "name": "notice-in", "value": "450ms cubic-bezier(0.16, 1, 0.3, 1), clip-path inset(0 100% 0 0) to inset(0)", "purpose": "The one authored motion: a result notice arriving after a decision. Off under prefers-reduced-motion." },
+      { "name": "colors", "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Tailwind transition-colors on buttons, chips, timetable washes and card borders." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Cobalt fill; the main action on a page (Find a class, Apply).",
+      "html": "<button class=\"ds-btn\">Find a class</button>",
+      "css": ".ds-btn { display:inline-flex; min-height:40px; align-items:center; justify-content:center; border-radius:6px; border:1px solid transparent; background:#1d2f6f; padding:8px 16px; font:600 14px/20px 'Noto Sans Georgian', system-ui, sans-serif; color:#fff; cursor:pointer; transition:background-color 150ms; } .ds-btn:hover { background:#14224f; } .ds-btn:focus-visible { outline:2px solid #1d2f6f; outline-offset:2px; } .ds-btn:active { background:#0f1a3f; } .ds-btn:disabled { opacity:.6; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary action on the paper ground.",
+      "html": "<button class=\"ds-btn-quiet\">Teach on TutorBridge</button>",
+      "css": ".ds-btn-quiet { display:inline-flex; min-height:40px; align-items:center; justify-content:center; border-radius:6px; border:1px solid #858ea6; background:#fff; padding:8px 16px; font:600 14px/20px 'Noto Sans Georgian', system-ui, sans-serif; color:#141c3a; cursor:pointer; transition:all 150ms; } .ds-btn-quiet:hover { border-color:#1d2f6f; background:#e6e9f4; color:#1d2f6f; } .ds-btn-quiet:focus-visible { outline:2px solid #1d2f6f; outline-offset:2px; } .ds-btn-quiet:active { background:#c9d2f0; }"
+    },
+    {
+      "name": "Gold-Rimmed Button",
+      "kind": "button",
+      "refersTo": "button-gold",
+      "description": "The only button on the cobalt shell (Sign up): white with a 2px gold wire rim.",
+      "html": "<div class=\"ds-shell-demo\"><a class=\"ds-btn-gold\" href=\"#\">Sign up</a></div>",
+      "css": ".ds-shell-demo { background:#1d2f6f; padding:16px; } .ds-btn-gold { display:inline-flex; min-height:40px; align-items:center; border-radius:6px; border:2px solid #c9a227; background:#fff; padding:8px 16px; font:600 14px/20px 'Noto Sans Georgian', system-ui, sans-serif; color:#141c3a; text-decoration:none; } .ds-btn-gold:hover { background:#e6e9f4; } .ds-btn-gold:focus-visible { outline:2px solid #c9a227; outline-offset:2px; } .ds-btn-gold:active { background:#c9d2f0; }"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Text field; danger border and fill when invalid.",
+      "html": "<input class=\"ds-input\" placeholder=\"Search classes\" />",
+      "css": ".ds-input { min-height:40px; width:100%; box-sizing:border-box; border-radius:6px; border:1px solid #858ea6; background:#fff; padding:8px 12px; font:400 14px/20px 'Noto Sans Georgian', system-ui, sans-serif; color:#141c3a; } .ds-input::placeholder { color:#4f5874; } .ds-input:hover { border-color:#1d2f6f; } .ds-input:focus-visible { outline:2px solid #1d2f6f; outline-offset:2px; } .ds-input[aria-invalid=true] { border-color:#a32b22; background:#fbeae8; }"
+    },
+    {
+      "name": "Link",
+      "kind": "custom",
+      "description": "Cobalt text with a 2px gold wire underline.",
+      "html": "<a class=\"ds-link\" href=\"#\">All classes</a>",
+      "css": ".ds-link { font:600 14px 'Noto Sans Georgian', system-ui, sans-serif; color:#1d2f6f; text-decoration:underline 2px #c9a227; text-underline-offset:4px; } .ds-link:hover { text-decoration-color:#1d2f6f; } .ds-link:focus-visible { outline:2px solid #1d2f6f; outline-offset:2px; }"
+    },
+    {
+      "name": "Class Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Subject mark, serif title, teacher, seat cells and the next lesson; gold border and lift on hover.",
+      "html": "<article class=\"ds-card\" style=\"--c:#0b7375\"><p class=\"ds-mark\"><span class=\"ds-cell\"></span>Maths <span class=\"ds-muted\">· Grade 9</span></p><h3 class=\"ds-title\">Algebra foundations</h3><p class=\"ds-small\">Nino Beridze</p><div class=\"ds-seats\"><span class=\"f\"></span><span class=\"f\"></span><span class=\"f\"></span><span></span><span></span><span></span></div><p class=\"ds-small ds-muted\">3 of 6 places</p><div class=\"ds-next\"><b>Next: 12 Jan, 16:00</b></div></article>",
+      "css": ".ds-card { max-width:320px; border:1px solid #d6d7de; border-radius:8px; background:#fff; padding:20px; color:#141c3a; font-family:'Noto Sans Georgian', system-ui, sans-serif; transition:border-color 150ms, box-shadow 150ms; } .ds-card:hover { border-color:#c9a227; box-shadow:0 6px 18px -8px rgb(20 28 58 / 0.25); } .ds-card:focus-within { outline:2px solid #1d2f6f; outline-offset:2px; } .ds-mark { display:flex; align-items:center; gap:8px; margin:0; font-size:14px; font-weight:600; color:var(--c); } .ds-cell { display:inline-block; width:14px; height:14px; border-radius:3px; border:1.5px solid #a5831a; background:var(--c); box-sizing:border-box; } .ds-muted { color:#4f5874; font-weight:400; } .ds-title { margin:8px 0 2px; font:700 20px/1.375 'Noto Serif Georgian', Georgia, serif; } .ds-small { margin:0; font-size:14px; } .ds-seats { display:grid; grid-template-columns:repeat(6, 18px); width:fit-content; margin:16px 0 6px; border-top:1.5px solid #a5831a; border-left:1.5px solid #a5831a; border-radius:4px; overflow:hidden; } .ds-seats span { height:18px; border-right:1.5px solid #a5831a; border-bottom:1.5px solid #a5831a; background:#fff; } .ds-seats span.f { background:var(--c); } .ds-next { margin-top:16px; border-top:1px solid #d6d7de; padding-top:12px; font-size:14px; }"
+    },
+    {
+      "name": "Seats",
+      "kind": "custom",
+      "description": "Signature component: one cloisonné cell per place, gold walls shared, taken places fired in the subject colour.",
+      "html": "<div class=\"ds-seat-grid\" style=\"--c:#2f7d4f\"><span class=\"f\"></span><span class=\"f\"></span><span class=\"f\"></span><span class=\"f\"></span><span></span><span></span><span></span><span></span></div>",
+      "css": ".ds-seat-grid { display:grid; grid-template-columns:repeat(8, 18px); width:fit-content; border-top:1.5px solid #a5831a; border-left:1.5px solid #a5831a; border-radius:4px; overflow:hidden; } .ds-seat-grid span { height:18px; border-right:1.5px solid #a5831a; border-bottom:1.5px solid #a5831a; background:#fff; } .ds-seat-grid span.f { background:var(--c); }"
+    },
+    {
+      "name": "Subject Chip",
+      "kind": "chip",
+      "refersTo": "subject-chip",
+      "description": "Home subject filter: white pill with a fired cell; hover takes the subject colour.",
+      "html": "<a class=\"ds-chip\" href=\"#\" style=\"--c:#1f66a8\"><span class=\"ds-chip-cell\"></span>Biology</a>",
+      "css": ".ds-chip { display:inline-flex; min-height:40px; align-items:center; gap:8px; border-radius:9999px; border:1px solid #d6d7de; background:#fff; padding:0 14px; font:600 14px 'Noto Sans Georgian', system-ui, sans-serif; color:#141c3a; text-decoration:none; transition:color 150ms, border-color 150ms; } .ds-chip:hover { border-color:var(--c); color:var(--c); } .ds-chip:focus-visible { outline:2px solid #1d2f6f; outline-offset:2px; } .ds-chip-cell { width:14px; height:14px; box-sizing:border-box; border-radius:3px; border:1.5px solid #a5831a; background:var(--c); }"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "status-pending",
+      "description": "Application and sponsorship status.",
+      "html": "<span class=\"ds-status ds-wait\">Waiting</span> <span class=\"ds-status ds-done\">Approved</span> <span class=\"ds-status ds-danger\">Declined</span>",
+      "css": ".ds-status { display:inline-block; border-radius:4px; padding:4px 8px; font:600 12px/16px 'Noto Sans Georgian', system-ui, sans-serif; white-space:nowrap; } .ds-wait { background:#fbf0d9; color:#7a5200; } .ds-done { background:#e3f1e8; color:#1f6b43; } .ds-danger { background:#fbeae8; color:#a32b22; }"
+    },
+    {
+      "name": "Shell Header",
+      "kind": "nav",
+      "refersTo": "shell",
+      "description": "Cobalt header with a 3px gold wire rule; current page white with a gold underline; gold count badge with ink text.",
+      "html": "<header class=\"ds-shell\"><a class=\"ds-brand\" href=\"#\"><svg viewBox=\"0 0 32 20\" width=\"32\" height=\"20\" fill=\"none\" stroke=\"#c9a227\" stroke-width=\"2.5\" stroke-linecap=\"round\"><path d=\"M1.5 17h29M4 17C6 3 26 3 28 17M11 17V8.2M16 17V6.8M21 17V8.2\"/></svg>TutorBridge</a><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Classes</a><a href=\"#\">Teachers</a><a href=\"#\">Dashboard <span class=\"ds-badge\">2</span></a></nav></header>",
+      "css": ".ds-shell { display:flex; align-items:center; gap:24px; background:#1d2f6f; border-bottom:3px solid #c9a227; padding:8px 16px; color:#fff; font-family:'Noto Sans Georgian', system-ui, sans-serif; } .ds-brand { display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none; font:700 20px 'Noto Serif Georgian', Georgia, serif; } .ds-nav { display:flex; gap:20px; } .ds-nav a { padding:8px 0; border-bottom:2px solid transparent; color:#c9d2f0; text-decoration:none; font-size:14px; font-weight:600; } .ds-nav a:hover { color:#fff; } .ds-nav a[aria-current=page] { color:#fff; border-color:#c9a227; } .ds-nav a:focus-visible, .ds-brand:focus-visible { outline:2px solid #c9a227; outline-offset:2px; } .ds-nav a:active { color:#fff; } .ds-badge { display:inline-block; min-width:20px; border-radius:9999px; background:#c9a227; padding:0 6px; text-align:center; font-size:12px; line-height:20px; font-weight:700; color:#141c3a; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Georgian Cloisonné Enamel",
+    "overview": "TutorBridge is a working school marketplace, not a brochure. It borrows from Georgian cloisonné enamel its palette, its density and one signature move, and keeps layout and controls standard. A cobalt shell carries the site's chrome. A thin gold wire runs under it and around every enamel cell. Below the shell sits a warm light ground, where white cards hold the facts a student or teacher needs.\n\nEach school subject owns one fired enamel colour at full strength. That colour marks the subject everywhere: the cell beside its name, the seats taken in a class, and the wash behind a timetable block. Gold is never fired into text; it is the wire that separates and outlines. Students and teachers are served equally, and Georgian and English share one pair of type families, so the two languages look alike.\n\nThe world rejects the white SaaS card grid with a generic teal accent that it replaced, and it rejects busyness: one authored motion, one signature move, no decoration that does not carry data. No invented photos, logos, testimonials or numbers appear anywhere.",
+    "keyCharacteristics": [
+      "Cobalt shell (header and phone tab bar) closed by a 3px gold wire rule.",
+      "Warm light ground with one seven-step neutral ramp tinted toward cobalt.",
+      "One enamel colour per subject, each at least 4.5:1 on white.",
+      "Seats drawn as cloisonné cells: gold walls, taken places fired in the subject colour.",
+      "Serif headings, sans everything else, both Noto Georgian families.",
+      "Flat surfaces; depth only on hover and in the phone menu."
+    ],
+    "rules": [
+      { "name": "The Gold Is Wire Rule", "body": "Gold only outlines, rules, underlines, or fills a badge on cobalt that carries ink text. Gold never colours text.", "section": "colors" },
+      { "name": "The One Enamel Per Subject Rule", "body": "A subject's colour comes only from its `--color-<subject>` token through `enamel()`. English is green and Biology is blue; History is olive-gold, kept apart from Chemistry orange. Never introduce a second colour for a subject.", "section": "colors" },
+      { "name": "The Frame Holds the Cobalt Rule", "body": "Cobalt fills only the shell and primary buttons. Inside the page, saturated colour belongs to subjects and status.", "section": "colors" },
+      { "name": "The Flat at Rest Rule", "body": "Nothing casts a shadow until it is hovered or floats over content.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do colour a subject only through `enamel(subject)` and `var(--c)`.",
+      "Do keep gold as wire: the 3px shell rule, 1.5px cell walls (#a5831a), 2px underlines, the 2px Sign up rim, the card hover border.",
+      "Do put ink (#141c3a) text on any gold fill.",
+      "Do use Noto Serif Georgian for headings and Noto Sans Georgian for everything else, in both languages.",
+      "Do keep surfaces flat at rest and lift only on hover (`0 6px 18px -8px rgb(20 28 58 / 0.25)`).",
+      "Do show sponsors as plain text names.",
+      "Do reserve page bottom space with `--tab-bar` for anything near the bottom on phones.",
+      "Do limit motion to the one notice arrival (450ms clip reveal, `cubic-bezier(0.16, 1, 0.3, 1)`), off under reduced motion."
+    ],
+    "donts": [
+      "Don't set any text in gold.",
+      "Don't give a subject a second colour, or swap English (green) and Biology (blue).",
+      "Don't use cobalt fills inside the page except for primary buttons.",
+      "Don't invent logos, photos, testimonials, users or numbers.",
+      "Don't add decoration that carries no data; the result must never feel busy.",
+      "Don't put a cobalt button on the cobalt shell; use the gold-rimmed white one."
+    ]
+  }
+}

@@ -54,7 +54,7 @@ function LessonsField({ form, locale, initial }: {
           {lessons.map((lesson) => (
             <li
               key={`${lesson.date} ${lesson.time}`}
-              className="flex items-center rounded-md bg-page pl-3 text-sm tabular-nums"
+              className="flex items-center rounded-md bg-tint pl-3 text-sm tabular-nums"
             >
               {formatDate(lesson.date, locale)}, {lesson.time}
               <button
