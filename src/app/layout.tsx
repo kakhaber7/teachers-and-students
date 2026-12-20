@@ -8,10 +8,12 @@ import "./globals.css";
 const noto = Noto_Sans_Georgian({ subsets: ["latin", "georgian"], variable: "--font-noto" });
 const notoSerif = Noto_Serif_Georgian({ subsets: ["latin", "georgian"], variable: "--font-noto-serif" });
 
-export const metadata: Metadata = {
-  title: { default: "TutorBridge", template: "%s | TutorBridge" },
-  description: "Find a teacher, join a class and follow your timetable.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: { default: "TutorBridge", template: "%s | TutorBridge" },
+    description: (await getI18n()).t.home.intro,
+  };
+}
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { locale } = await getI18n();

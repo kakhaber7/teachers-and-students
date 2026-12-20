@@ -6,7 +6,9 @@ import { listTeachers } from "@/lib/db";
 import { getI18n } from "@/lib/i18n";
 import { SUBJECTS } from "@/lib/types";
 
-export const metadata: Metadata = { title: "Teachers" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getI18n()).t.nav.teachers };
+}
 
 export default async function TeachersPage({ searchParams }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;

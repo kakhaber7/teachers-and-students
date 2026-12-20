@@ -183,7 +183,7 @@ export default async function ClassPage({ params }: Props) {
           <Seats active={active} capacity={cls.capacity} t={t} />
         </div>
 
-        <div className="wash mt-8 rounded-lg border-[1.5px] border-gold-deep p-5">
+        <div className="wash mt-8 rounded-xl border border-gold-deep p-5 sm:p-6">
           <h2>{t.cls.goal}</h2>
           <p className="mt-2 text-lg font-semibold text-balance">{cls.goal}</p>
         </div>

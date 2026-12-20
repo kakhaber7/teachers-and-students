@@ -29,6 +29,8 @@ export const en = {
     teacherText: "Publish your classes, set the number of places and decide who joins.",
     businessTitle: "Businesses",
     businessText: "Sponsor a teacher. Your company name appears on their profile and classes.",
+    tableClass: "Class",
+    tableFree: "Free places",
   },
   subjects: {
     math: "Maths",

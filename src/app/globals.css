@@ -11,7 +11,7 @@
   /* One neutral ramp, tinted toward cobalt. */
   --color-page: #f6f4ee;
   --color-tint: #eeece5;
-  --color-line: #d6d7de;
+  --color-line: #e2e2e7;
   --color-edge: #858ea6;
   --color-muted: #4f5874;
   --color-ink: #141c3a;
@@ -82,7 +82,7 @@
     @apply bg-page text-ink antialiased;
   }
   h1 {
-    @apply font-serif text-3xl leading-tight font-bold tracking-[-0.01em] text-balance sm:text-4xl;
+    @apply font-serif text-4xl leading-[1.2] font-semibold tracking-[-0.01em] text-balance sm:text-5xl;
   }
   h2 {
     @apply font-serif text-xl leading-snug font-bold;
@@ -102,7 +102,7 @@
 
 @layer components {
   .card {
-    @apply rounded-lg border border-line bg-white p-5;
+    @apply rounded-xl border border-line bg-white p-5 sm:p-6;
   }
   .btn {
     @apply inline-flex min-h-10 items-center justify-center rounded-md border border-transparent bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-60 aria-disabled:cursor-progress;
@@ -115,23 +115,23 @@
   }
   /* The one button on the cobalt shell: white, rimmed in gold wire. */
   .btn-gold {
-    @apply border-2 border-gold bg-white text-ink hover:bg-brand-soft;
+    @apply border border-gold bg-white text-ink hover:bg-brand-soft;
   }
   .input {
     @apply min-h-10 w-full rounded-md border border-edge bg-white px-3 py-2 text-base font-normal placeholder:text-muted hover:border-brand aria-invalid:border-danger aria-invalid:bg-danger-soft sm:text-sm;
   }
   .link {
-    @apply font-semibold text-brand underline decoration-gold decoration-2 underline-offset-4 hover:decoration-brand;
+    @apply font-semibold text-brand underline decoration-gold decoration-1 underline-offset-[5px] hover:decoration-brand;
   }
   .empty {
-    @apply rounded-lg border border-dashed border-edge bg-white/60 p-6 text-sm text-muted;
+    @apply rounded-xl border border-dashed border-edge bg-white/60 p-6 text-sm text-muted;
   }
   /*
    * An enamel cell: a gold-wire square fired in the subject colour (--c).
    * Used for subject marks and seats, so it reads the same everywhere.
    */
   .cell {
-    @apply inline-block size-3.5 shrink-0 rounded-[3px] border-[1.5px] border-gold-deep bg-white;
+    @apply inline-block size-3.5 shrink-0 rounded-[3px] border border-gold-deep bg-white;
   }
   .cell-fired {
     background-color: var(--c, var(--color-brand));

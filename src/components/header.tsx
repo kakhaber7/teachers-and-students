@@ -46,7 +46,7 @@ export async function Header() {
 
   return (
     <>
-      <header className="shell border-b-[3px] border-gold bg-brand text-white">
+      <header className="shell border-b-2 border-gold bg-brand text-white">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-white focus:p-3 focus:text-ink">
           {t.nav.skip}
         </a>
@@ -129,7 +129,7 @@ export async function Header() {
       {user && (
         <nav
           aria-label={t.nav.main}
-          className="tab-bar shell fixed inset-x-0 bottom-0 z-20 flex h-16 border-t-[3px] border-gold bg-brand px-1 sm:hidden"
+          className="tab-bar shell fixed inset-x-0 bottom-0 z-20 flex h-16 border-t-2 border-gold bg-brand px-1 sm:hidden"
         >
           <TabLink href="/dashboard" icon={<HomeIcon />} badge={pendingBadge}>{t.nav.dashboard}</TabLink>
           {canChat ? (

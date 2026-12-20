@@ -45,7 +45,7 @@ export default async function TimetablePage({ searchParams }: {
         </nav>
       </div>
       {lessons.length === 0 && <p className="empty mb-4">{t.timetable.empty}</p>}
-      <ol className="grid overflow-hidden rounded-lg border border-line bg-white max-lg:divide-y lg:grid-cols-7 lg:divide-x divide-line">
+      <ol className="grid overflow-hidden rounded-xl border border-line bg-white max-lg:divide-y lg:grid-cols-7 lg:divide-x divide-line">
         {days.map((day) => (
           <li key={day} className="p-3 lg:min-h-64">
             <h2 className={`mb-3 font-sans text-sm ${day === now ? "text-brand underline decoration-gold decoration-2 underline-offset-4" : "text-muted"}`}>

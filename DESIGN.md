@@ -4,7 +4,7 @@ description: A working school marketplace for Georgia, dressed in Georgian clois
 colors:
   page: "#f6f4ee"
   tint: "#eeece5"
-  line: "#d6d7de"
+  line: "#e2e2e7"
   edge: "#858ea6"
   muted: "#4f5874"
   ink: "#141c3a"
@@ -32,14 +32,14 @@ colors:
 typography:
   display:
     fontFamily: "Noto Serif Georgian, Georgia, serif"
-    fontSize: "3.75rem"
-    fontWeight: 700
+    fontSize: "4.5rem"
+    fontWeight: 600
     lineHeight: 1.08
     letterSpacing: "-0.01em"
   headline:
     fontFamily: "Noto Serif Georgian, Georgia, serif"
-    fontSize: "2.25rem"
-    fontWeight: 700
+    fontSize: "3rem"
+    fontWeight: 600
     lineHeight: 1.25
     letterSpacing: "-0.01em"
   title:
@@ -66,7 +66,7 @@ rounded:
   cell: "3px"
   sm: "4px"
   md: "6px"
-  lg: "8px"
+  lg: "12px"
   full: "9999px"
 spacing:
   xs: "8px"
@@ -157,12 +157,12 @@ components:
 
 TutorBridge is a working school marketplace, not a brochure. It borrows from Georgian cloisonné enamel its palette, its density and one signature move, and keeps layout and controls standard. A cobalt shell carries the site's chrome. A thin gold wire runs under it and around every enamel cell. Below the shell sits a warm light ground, where white cards hold the facts a student or teacher needs.
 
-Each school subject owns one fired enamel colour at full strength. That colour marks the subject everywhere: the cell beside its name, the seats taken in a class, and the wash behind a timetable block. Gold is never fired into text; it is the wire that separates and outlines. Students and teachers are served equally, and Georgian and English share one pair of type families, so the two languages look alike.
+Each school subject owns one fired enamel colour at full strength. That colour marks the subject everywhere: the cell beside its name, the seats taken in a class, and the wash behind a timetable block. Gold is never fired into text; it is the wire that separates and outlines. Students and teachers are served equally, and Georgian and English share one pair of type families, so the two languages look alike. Georgian is the default language; English is one click away.
 
 The world rejects the white SaaS card grid with a generic teal accent that it replaced, and it rejects busyness: one authored motion, one signature move, no decoration that does not carry data. No invented photos, logos, testimonials or numbers appear anywhere.
 
 **Key Characteristics:**
-- Cobalt shell (header and phone tab bar) closed by a 3px gold wire rule.
+- Cobalt shell (header and phone tab bar) closed by a 2px gold wire rule.
 - Warm light ground with one seven-step neutral ramp tinted toward cobalt.
 - One enamel colour per subject, each at least 4.5:1 on white.
 - Seats drawn as cloisonné cells: gold walls, taken places fired in the subject colour.
@@ -180,7 +180,7 @@ A cobalt and gold enamel frame around a warm paper ground, with eight subject en
 - **Cobalt Mist** (#c9d2f0): Text and links resting on the cobalt shell; white marks the current page.
 
 ### Secondary
-- **Gold Wire** (#c9a227): The 3px rule under the header and over the tab bar, the current-page underline, link underlines, the card hover border, the focus ring on the shell, the Sign up button's 2px rim, the bridge mark's strokes, and the count badge fill on cobalt (with ink text).
+- **Gold Wire** (#c9a227): The 2px rule under the header and over the tab bar, the current-page underline, link underlines, the card hover border, the focus ring on the shell, the Sign up button's 1px rim, the bridge mark's strokes, and the count badge fill on cobalt (with ink text).
 - **Deep Gold Wire** (#a5831a): The walls of enamel cells and seat grids, where the wire sits on white.
 
 ### Tertiary: Subject Enamels
@@ -197,7 +197,7 @@ Each is set through `--c` by `enamel(subject)` and passes 4.5:1 on white, so it 
 ### Neutral
 - **Paper Ground** (#f6f4ee): Page background, scrollbar track.
 - **Tint** (#eeece5): Menu item hover, the "removed" status fill.
-- **Line** (#d6d7de): Card borders, dividers inside cards, subject chip borders.
+- **Line** (#e2e2e7): Card borders, dividers inside cards, subject chip borders.
 - **Edge** (#858ea6): Input borders, quiet button borders, empty-state dashes, scrollbar thumb.
 - **Muted Ink** (#4f5874): Secondary text, placeholders.
 - **Ink** (#141c3a): Body text and headings.
@@ -221,8 +221,8 @@ Each is set through `--c` by `enamel(subject)` and passes 4.5:1 on white, so it 
 Both families cover Latin and Georgian, so the two languages share one voice. Numbers that line up (seats, times, counts) use tabular figures.
 
 ### Hierarchy
-- **Display** (700, 3.75rem desktop / 2.25rem phone, line-height 1.08, -0.01em, balanced): The home page title only.
-- **Headline** (700, 2.25rem desktop / 1.875rem phone, leading tight, -0.01em, balanced): Every page `h1`.
+- **Display** (600, 4.5rem desktop / 2.5rem phone, line-height 1.1, -0.01em, balanced): The home page title only.
+- **Headline** (600, 3rem desktop / 2.25rem phone, line-height 1.2, -0.01em, balanced): Every page `h1`.
 - **Title** (700, 1.25rem, leading snug): `h2` section titles, card titles, the wordmark.
 - **Lead** (400, 1.125rem): The home intro and a class's goal (semibold there), max 42rem measure.
 - **Body** (400, 0.875rem): Card text, buttons (600), nav links (600). Inputs use 1rem on phones to stop zoom.
@@ -239,16 +239,16 @@ On phones a signed-in person gets a 64px tab bar fixed at the bottom; `--tab-bar
 Flat at rest. Surfaces separate by tone (paper ground, white card) and 1px lines, never by shadow.
 
 **Shadow Vocabulary:**
-- **Card lift** (`0 6px 18px -8px rgb(20 28 58 / 0.25)`): Class and teacher cards on hover, together with a gold border.
+- **Card lift** (`0 8px 24px -14px rgb(20 28 58 / 0.22)`): Class and teacher cards on hover, together with a gold border.
 - **Menu float** (Tailwind `shadow-lg` tinted ink at 10%): The phone popover menu only.
 
 **The Flat at Rest Rule.** Nothing casts a shadow until it is hovered or floats over content.
 
 ## Shapes
 
-Gently rounded and consistent: 6px on buttons and inputs, 8px on cards, empty states and the phone menu, 4px on status pills and seat grids, 3px on single enamel cells. Pills (fully round) are reserved for the subject chips on home and the count badge.
+Gently rounded and consistent: 6px on buttons and inputs, 12px on cards, empty states and panels, 8px on the phone menu, 4px on status pills, 3px on seat grids, 3px on single enamel cells. Pills (fully round) are reserved for the subject chips on home and the count badge.
 
-The signature form is the enamel cell: a 14px square, 1.5px deep-gold wall, white when empty, fired in `--c` when filled. Seat grids set cells edge to edge (18px wide, up to 10 per row) so neighbours share one gold wall, like cloisonné. A double 3px gold rule closes the home page's audience band.
+The signature form is the enamel cell: a 14px square, 1px deep-gold wall, white when empty, fired in `--c` when filled. Seat grids set cells edge to edge (18px wide, one row up to 12, larger classes in equal rows) so neighbours share one gold wall, like cloisonné. A 1px gold rule opens the home page's audience band.
 
 ## Components
 
@@ -257,16 +257,16 @@ Plain, confident, one weight.
 - **Primary** (`.btn`): cobalt fill, white 14px semibold text, 6px radius, 40px min height (44px for the home hero pair), 8px 16px padding; hover deep cobalt; disabled 60% opacity; busy shows a progress cursor.
 - **Quiet** (`.btn-quiet`): white, Edge border, ink text; hover cobalt border, Cobalt Wash fill, cobalt text.
 - **Danger** (`.btn-danger`): white, Line border, danger text; hover danger border and soft danger fill.
-- **Gold** (`.btn-gold`): the only button on the cobalt shell (Sign up). White, 2px Gold Wire border, ink text; hover Cobalt Wash.
+- **Gold** (`.btn-gold`): the only button on the cobalt shell (Sign up). White, 1px Gold Wire border, ink text; hover Cobalt Wash.
 
 ### Links
-`.link`: cobalt semibold text with a 2px gold underline 4px below; hover turns the underline cobalt.
+`.link`: cobalt semibold text with a 1px gold underline 5px below; hover turns the underline cobalt.
 
 ### Inputs
 `.input`: white, Edge border, 6px radius, 40px min height, 8px 12px padding; hover cobalt border; invalid gets a danger border and soft danger fill. Focus is the global 2px cobalt outline at 2px offset.
 
 ### Cards
-Class and teacher cards: white, 1px Line border, 8px radius, 20px padding, the whole card one link (stretched title link). Top to bottom: subject mark with grade or city, serif title, teacher, seat grid, a Line-divided next lesson block, sponsor names. Hover: gold border and card lift.
+Class and teacher cards: white, 1px Line border, 12px radius, 20px padding (24px from 640px), the whole card one link (stretched title link). Top to bottom: subject mark with grade or city, serif title, teacher, seat grid, a Line-divided next lesson block, sponsor names. Hover: gold border and card lift.
 
 ### Subject Mark
 A fired enamel cell plus the subject name in its enamel colour, 14px semibold. The same mark appears on cards, detail pages and timetable entries.
@@ -284,8 +284,8 @@ Home only: white pill, Line border, cell plus name, 40px high; hover border and 
 Small 4px-radius pills: waiting amber, approved/accepted green, rejected/declined red, removed grey on Tint.
 
 ### Navigation
-- **Shell header:** cobalt with a 3px gold bottom rule; gold bridge mark and serif wordmark; nav links Cobalt Mist, white on hover; the current page white with a 2px gold underline. Focus rings on the shell are gold.
-- **Phone tab bar:** cobalt, 3px gold top rule, 64px, icon over an 11px label; the current tab white with a gold icon.
+- **Shell header:** cobalt with a 2px gold bottom rule; gold bridge mark and serif wordmark; nav links Cobalt Mist, white on hover; the current page white with a 2px gold underline. Focus rings on the shell are gold.
+- **Phone tab bar:** cobalt, 2px gold top rule, 64px, icon over an 11px label; the current tab white with a gold icon.
 - **Count badge:** Gold Wire fill, ink bold 12px tabular text, fully round, with a screen-reader label.
 - **Phone menu:** a white popover, 8px radius, Line border, 44px items with Tint hover.
 
@@ -293,16 +293,16 @@ Small 4px-radius pills: waiting amber, approved/accepted green, rejected/decline
 A muted "Sponsored by" line followed by company names in ink semibold. Names are plain text: no generated logos.
 
 ### Empty State
-Dashed Edge border, white at 60%, 8px radius, 24px padding, muted 14px text.
+Dashed Edge border, white at 60%, 12px radius, 24px padding, muted 14px text.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** colour a subject only through `enamel(subject)` and `var(--c)`.
-- **Do** keep gold as wire: the 3px shell rule, 1.5px cell walls (#a5831a), 2px underlines, the 2px Sign up rim, the card hover border.
+- **Do** keep gold as wire: the 2px shell rule, 1px cell walls (#a5831a), 1px underlines, the 1px Sign up rim, the card hover border.
 - **Do** put ink (#141c3a) text on any gold fill.
 - **Do** use Noto Serif Georgian for headings and Noto Sans Georgian for everything else, in both languages.
-- **Do** keep surfaces flat at rest and lift only on hover (`0 6px 18px -8px rgb(20 28 58 / 0.25)`).
+- **Do** keep surfaces flat at rest and lift only on hover (`0 8px 24px -14px rgb(20 28 58 / 0.22)`).
 - **Do** show sponsors as plain text names.
 - **Do** reserve page bottom space with `--tab-bar` for anything near the bottom on phones.
 - **Do** limit motion to the one notice arrival (450ms clip reveal, `cubic-bezier(0.16, 1, 0.3, 1)`), off under reduced motion.

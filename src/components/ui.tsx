@@ -47,12 +47,12 @@ export function Seats({ active, capacity, t }: { active: number; capacity: numbe
       <div
         aria-hidden
         style={{ gridTemplateColumns: `repeat(${seatColumns(capacity)}, 1.125rem)` }}
-        className="mb-1.5 grid w-fit overflow-hidden rounded-[4px] border-t-[1.5px] border-l-[1.5px] border-gold-deep"
+        className="mb-1.5 grid w-fit overflow-hidden rounded-[3px] border-t border-l border-gold-deep"
       >
         {Array.from({ length: capacity }, (_, i) => (
           <span
             key={i}
-            className={`h-4.5 border-r-[1.5px] border-b-[1.5px] border-gold-deep ${i < active ? "cell-fired" : "bg-white"}`}
+            className={`h-4.5 border-r border-b border-gold-deep ${i < active ? "cell-fired" : "bg-white"}`}
           />
         ))}
       </div>
@@ -87,7 +87,7 @@ export function ClassCard({ view, t, locale, href }: I18n & { view: ClassView; h
   return (
     <article
       style={enamel(teacher.subject)}
-      className="card relative flex flex-col gap-4 transition-[border-color,box-shadow] hover:border-gold hover:shadow-[0_6px_18px_-8px_rgb(20_28_58/0.25)]"
+      className="card relative flex flex-col gap-4 transition-[border-color,box-shadow] hover:border-gold hover:shadow-[0_8px_24px_-14px_rgb(20_28_58/0.22)]"
     >
       <div>
         <div className="flex items-start justify-between gap-3">
@@ -101,7 +101,7 @@ export function ClassCard({ view, t, locale, href }: I18n & { view: ClassView; h
           )}
         </div>
         <h3 className="mt-2 font-serif text-xl leading-snug font-bold">
-          <Link href={href ?? `/classes/${cls.id}`} className="after:absolute after:inset-0 after:rounded-lg">
+          <Link href={href ?? `/classes/${cls.id}`} className="after:absolute after:inset-0 after:rounded-xl">
             {cls.title}
           </Link>
         </h3>
@@ -126,14 +126,14 @@ export function TeacherCard({ view, t }: { view: TeacherView; t: Dict }) {
   return (
     <article
       style={enamel(teacher.subject)}
-      className="card relative flex flex-col gap-3 transition-[border-color,box-shadow] hover:border-gold hover:shadow-[0_6px_18px_-8px_rgb(20_28_58/0.25)]"
+      className="card relative flex flex-col gap-3 transition-[border-color,box-shadow] hover:border-gold hover:shadow-[0_8px_24px_-14px_rgb(20_28_58/0.22)]"
     >
       <div>
         <SubjectMark subject={teacher.subject} t={t}>
           <span className="font-normal text-muted"> · {teacher.city}</span>
         </SubjectMark>
         <h3 className="mt-2 font-serif text-xl font-bold">
-          <Link href={`/teachers/${teacher.id}`} className="after:absolute after:inset-0 after:rounded-lg">
+          <Link href={`/teachers/${teacher.id}`} className="after:absolute after:inset-0 after:rounded-xl">
             {teacher.name}
           </Link>
         </h3>

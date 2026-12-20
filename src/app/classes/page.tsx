@@ -7,7 +7,9 @@ import { listClasses } from "@/lib/db";
 import { getI18n } from "@/lib/i18n";
 import { MODES, SUBJECTS } from "@/lib/types";
 
-export const metadata: Metadata = { title: "Classes" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getI18n()).t.nav.classes };
+}
 
 export default async function ClassesPage({ searchParams }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
