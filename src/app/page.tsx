@@ -58,6 +58,9 @@ export default async function HomePage() {
           <h2 id="open-classes">{t.home.open}</h2>
           <Link href="/classes" className="link text-sm">{t.home.allClasses}</Link>
         </div>
+        {open.length === 0 ? (
+          <p className="empty">{t.home.noOpen}</p>
+        ) : (
         <div className="overflow-hidden rounded-xl border border-line bg-white">
           <table className="w-full border-collapse text-sm">
             <thead className="bg-tint">
@@ -97,6 +100,7 @@ export default async function HomePage() {
             </tbody>
           </table>
         </div>
+        )}
       </section>
     </>
   );

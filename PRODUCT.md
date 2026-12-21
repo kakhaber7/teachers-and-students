@@ -35,7 +35,7 @@ Everything is visible upfront. Topics, the final goal, the timetable and the fre
 - A business offers sponsorship, and it appears only after the teacher accepts. A teacher can have several sponsors.
 - Chat is one to one, between a teacher and an approved student.
 - Phone and email stay hidden until the teacher approves the student.
-- The site runs on mock data (`data/data.json`). MongoDB and Google sign-in are planned and not connected.
+- Data is stored in MongoDB. Google sign-in is planned and not connected.
 - Text written by users, such as class descriptions, is not translated.
 - In Georgian, a class is "ჯგუფი" and a school grade is "კლასი".
 
@@ -45,7 +45,7 @@ Everything is visible upfront. Topics, the final goal, the timetable and the fre
 
 ## Evidence on Hand
 
-- `data/data.json` holds fictional teachers, classes, students and companies.
+
 - There are no real users, testimonials, photos, company logos or usage numbers. Do not invent them.
 
 ## Product Principles

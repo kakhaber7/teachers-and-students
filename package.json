@@ -6,9 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit",
-    "reset-data": "node -e \"require('fs').rmSync('.data',{recursive:true,force:true})\"",
-    "db:seed": "node --env-file=.env.local scripts/seed.mjs"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

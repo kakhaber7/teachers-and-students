@@ -2,7 +2,7 @@ import "server-only";
 import { MongoClient, type Collection } from "mongodb";
 import type { Application, Class, Message, Sponsorship, User } from "@/lib/types";
 
-const DB_NAME = "tutorbridge"; // also used by scripts/seed.mjs
+const DB_NAME = "tutorbridge";
 
 /** Records are stored with `id` as MongoDB's `_id`. */
 export type Doc<T> = T extends { id: string } ? Omit<T, "id"> & { _id: string } : never;

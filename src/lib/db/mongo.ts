@@ -8,7 +8,7 @@ import type {
 } from "@/lib/types";
 import { getDb, type Doc } from "./client";
 
-/** Data access backed by MongoDB. NOT in use yet and not tested against a real database. */
+/** Data access backed by MongoDB. */
 
 export type SponsorBadge = { id: string; name: string };
 export type TeacherView = { teacher: Teacher; sponsors: SponsorBadge[]; classCount: number };
