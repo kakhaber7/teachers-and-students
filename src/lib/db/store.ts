@@ -10,12 +10,13 @@ import type { Database } from "@/lib/types";
  * Temporary mock storage. data/data.json is the read-only starting point and
  * changes go to a separate runtime file:
  *   - locally: .data/db.json, which survives restarts
- *   - on Vercel: the temp folder, which is NOT shared or permanent
+ *   - on Vercel or Netlify: the temp folder, which is NOT shared or permanent
  *
  * Reads and writes are synchronous on purpose: a whole `mutate` call runs
  * without interruption, so checks such as "is the class full?" cannot race.
  */
-const dir = process.env.VERCEL
+// Serverless hosts only allow writing to the temp folder. Netlify functions run on AWS Lambda.
+const dir = process.env.VERCEL || process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME
   ? path.join(os.tmpdir(), "tutorbridge")
   : path.join(/*turbopackIgnore: true*/ process.cwd(), ".data");
 const file = path.join(dir, "db.json");
