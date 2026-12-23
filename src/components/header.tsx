@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { logout, setLocale } from "@/app/actions/account";
 import { CalendarIcon, ChatIcon, ClassesIcon, HomeIcon, ProfileIcon, TeacherIcon } from "@/components/icons";
+import { Flag } from "@/components/flag";
 import { NavLink, PhoneMenu, TabLink } from "@/components/nav-link";
 import { getCurrentUser } from "@/lib/auth";
 import { countPendingApplications, listConversations } from "@/lib/db";
@@ -8,7 +9,7 @@ import { getI18n } from "@/lib/i18n";
 
 function Logo() {
   return (
-    <svg aria-hidden viewBox="0 0 32 20" className="h-5 w-8 text-gold" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+    <svg aria-hidden viewBox="0 0 32 20" className="h-5 w-8 text-gold sm:h-6 sm:w-9.5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
       <path d="M1.5 17h29M4 17C6 3 26 3 28 17M11 17V8.2M16 17V6.8M21 17V8.2" />
     </svg>
   );
@@ -50,8 +51,8 @@ export async function Header() {
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-white focus:p-3 focus:text-ink">
           {t.nav.skip}
         </a>
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 px-4 pt-2 max-sm:pb-2 lg:pb-2">
-          <Link href="/" className="flex items-center gap-2.5 py-2 font-serif text-xl font-bold">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 px-4 sm:gap-x-6 pt-2 max-sm:pb-2 lg:pb-2">
+          <Link href="/" className="flex items-center gap-2 py-1.5 font-serif text-[1.375rem] font-bold sm:gap-2.5 sm:text-2xl">
             <Logo />
             TutorBridge
           </Link>
@@ -66,7 +67,7 @@ export async function Header() {
                   </>
                 )}
                 <form action={setLocale}>
-                  <button name="locale" value={other} lang={other} className={menuItem}>{otherName}</button>
+                  <button name="locale" value={other} lang={other} className={`${menuItem} gap-3`}><Flag locale={other} />{otherName}</button>
                 </form>
                 <form action={logout}>
                   <button className={menuItem}>{t.nav.logout}</button>
@@ -79,7 +80,7 @@ export async function Header() {
 
           <nav
             aria-label={t.nav.main}
-            className={`order-last w-full gap-5 lg:order-none lg:w-auto ${user ? "hidden sm:flex" : "flex max-sm:gap-4"}`}
+            className={`order-last w-full flex-wrap gap-x-5 lg:order-none lg:w-auto ${user ? "hidden sm:flex" : "flex max-sm:gap-x-3"}`}
           >
             <NavLink href="/classes">{t.nav.classes}</NavLink>
             <NavLink href="/teachers">{t.nav.teachers}</NavLink>
@@ -98,8 +99,8 @@ export async function Header() {
               <>
                 <span className="flex sm:hidden"><NavLink href="/login">{t.nav.login}</NavLink></span>
                 <form action={setLocale} className="ml-auto sm:hidden">
-                  <button name="locale" value={other} aria-label={otherName} className="px-1 py-2 text-sm font-semibold text-on-brand hover:text-white">
-                    {other === "ka" ? "ქა" : "EN"}
+                  <button name="locale" value={other} aria-label={otherName} title={otherName} className="flex h-11 items-center">
+                    <Flag locale={other} />
                   </button>
                 </form>
               </>
@@ -108,8 +109,8 @@ export async function Header() {
 
           <div className="ml-auto flex items-center gap-4 text-sm font-semibold max-sm:hidden">
             <form action={setLocale}>
-              <button name="locale" value={other} lang={other} className="py-2 text-on-brand hover:text-white">
-                {otherName}
+              <button name="locale" value={other} aria-label={otherName} title={otherName} className="flex size-11 items-center justify-center">
+                <Flag locale={other} />
               </button>
             </form>
             {user ? (

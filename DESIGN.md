@@ -223,7 +223,7 @@ Both families cover Latin and Georgian, so the two languages share one voice. Nu
 ### Hierarchy
 - **Display** (600, 4.5rem desktop / 2.5rem phone, line-height 1.1, -0.01em, balanced): The home page title only.
 - **Headline** (600, 3rem desktop / 2.25rem phone, line-height 1.2, -0.01em, balanced): Every page `h1`.
-- **Title** (700, 1.25rem, leading snug): `h2` section titles, card titles, the wordmark.
+- **Title** (700, 1.25rem, leading snug): `h2` section titles, card titles. The wordmark is larger (1.375rem on phones, 1.5rem up), and home subject headings are 1.5rem to 1.875rem in the subject colour.
 - **Lead** (400, 1.125rem): The home intro and a class's goal (semibold there), max 42rem measure.
 - **Body** (400, 0.875rem): Card text, buttons (600), nav links (600). Inputs use 1rem on phones to stop zoom.
 - **Label** (600, 0.75rem): Status pills, badges, sponsor lines; tab bar labels at 11px.
@@ -284,7 +284,7 @@ Home only: white pill, Line border, cell plus name, 40px high; hover border and 
 Small 4px-radius pills: waiting amber, approved/accepted green, rejected/declined red, removed grey on Tint.
 
 ### Navigation
-- **Shell header:** cobalt with a 2px gold bottom rule; gold bridge mark and serif wordmark; nav links Cobalt Mist, white on hover; the current page white with a 2px gold underline. Focus rings on the shell are gold.
+- **Shell header:** cobalt with a 2px gold bottom rule; gold bridge mark and serif wordmark; nav links Cobalt Mist, white on hover; the current page white with a 2px gold underline. Focus rings on the shell are gold. Nav links are 16px (15px on phones). The language switch is the flag of the other language, drawn as SVG, with the language name as its accessible label.
 - **Phone tab bar:** cobalt, 2px gold top rule, 64px, icon over an 11px label; the current tab white with a gold icon.
 - **Count badge:** Gold Wire fill, ink bold 12px tabular text, fully round, with a screen-reader label.
 - **Phone menu:** a white popover, 8px radius, Line border, 44px items with Tint hover.
