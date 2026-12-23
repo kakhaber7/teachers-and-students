@@ -5,8 +5,9 @@ type BaseUser = {
   name: string;
   email: string;
   phone: string;
-  /** Optional so accounts created through Google sign-in can exist without one. */
+  /** Accounts have a password or a Google id, depending on how they signed up. */
   passwordHash?: string;
+  googleId?: string;
   createdAt: string;
 };
 

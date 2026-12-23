@@ -144,6 +144,12 @@ export async function getUserByEmail(email: string): Promise<User | null> {
   return doc && fromDoc<User>(doc);
 }
 
+export async function getUserByGoogleId(googleId: string): Promise<User | null> {
+  const { users } = await getDb();
+  const doc = await users.findOne({ googleId: { $eq: googleId } });
+  return doc && fromDoc<User>(doc);
+}
+
 type NewUser<T> = T extends User ? Omit<T, "id" | "createdAt"> : never;
 
 /** Returns null when the email is already registered. */

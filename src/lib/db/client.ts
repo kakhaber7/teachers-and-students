@@ -37,6 +37,7 @@ async function connect(): Promise<Collections> {
   // Does nothing when the indexes already exist. The unique ones enforce rules, not only speed.
   await Promise.all([
     collections.users.createIndex({ email: 1 }, { unique: true }),
+    collections.users.createIndex({ googleId: 1 }, { unique: true, sparse: true }),
     collections.users.createIndex({ role: 1, subject: 1 }),
     collections.classes.createIndex({ teacherId: 1 }),
     collections.applications.createIndex(

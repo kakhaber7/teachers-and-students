@@ -35,7 +35,7 @@ Everything is visible upfront. Topics, the final goal, the timetable and the fre
 - A business offers sponsorship, and it appears only after the teacher accepts. A teacher can have several sponsors.
 - Chat is one to one, between a teacher and an approved student.
 - Phone and email stay hidden until the teacher approves the student.
-- Data is stored in MongoDB. Google sign-in is planned and not connected.
+- Data is stored in MongoDB. People sign up with an email and password or with Google.
 - Text written by users, such as class descriptions, is not translated.
 - In Georgian, a class is "ჯგუფი" and a school grade is "კლასი".
 

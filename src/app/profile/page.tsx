@@ -5,7 +5,7 @@ import { requireUser } from "@/lib/auth";
 import { getI18n } from "@/lib/i18n";
 
 export default async function ProfilePage() {
-  const { passwordHash: _, ...profile } = await requireUser();
+  const { passwordHash: _, googleId: __, ...profile } = await requireUser();
   const { t } = await getI18n();
   return (
     <div className="mx-auto max-w-lg">

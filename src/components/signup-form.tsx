@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { signup } from "@/app/actions/account";
+import { googleSignup, signup } from "@/app/actions/account";
 import { ActionForm } from "@/components/action-form";
 import { Field, ProfileFields } from "@/components/fields";
 import type { Dict } from "@/lib/i18n/en";
@@ -9,16 +9,18 @@ import type { Role } from "@/lib/types";
 
 const ROLES: Role[] = ["student", "teacher", "business"];
 
-export function SignupForm({ form, subjects, roles, initialRole, next }: {
+export function SignupForm({ form, subjects, roles, initialRole, next, google }: {
   form: Dict["form"];
   subjects: Dict["subjects"];
   roles: Dict["roles"];
   initialRole: Role;
   next?: string;
+  /** Set when the visitor came from Google: the email is known and no password is needed. */
+  google?: { email: string; name: string };
 }) {
   const [role, setRole] = useState(initialRole);
   return (
-    <ActionForm action={signup} submitLabel={form.signupTitle} pendingLabel={form.saving}>
+    <ActionForm action={google ? googleSignup : signup} submitLabel={form.signupTitle} pendingLabel={form.saving}>
       {next && <input type="hidden" name="next" value={next} />}
       <fieldset>
         <legend className="mb-1.5 text-sm font-semibold">{form.accountType}</legend>
@@ -37,13 +39,21 @@ export function SignupForm({ form, subjects, roles, initialRole, next }: {
           ))}
         </div>
       </fieldset>
-      <Field name="email" label={form.email}>
-        <input name="email" type="email" className="input" autoComplete="email" />
-      </Field>
-      <Field name="password" label={form.password} hint={form.passwordHint}>
-        <input name="password" type="password" className="input" autoComplete="new-password" />
-      </Field>
-      <ProfileFields role={role} form={form} subjects={subjects} />
+      {google ? (
+        <p className="text-sm text-muted wrap-anywhere">
+          {form.email}: <span className="font-semibold text-ink">{google.email}</span>
+        </p>
+      ) : (
+        <>
+          <Field name="email" label={form.email}>
+            <input name="email" type="email" className="input" autoComplete="email" />
+          </Field>
+          <Field name="password" label={form.password} hint={form.passwordHint}>
+            <input name="password" type="password" className="input" autoComplete="new-password" />
+          </Field>
+        </>
+      )}
+      <ProfileFields role={role} form={form} subjects={subjects} defaults={{ name: google?.name }} />
     </ActionForm>
   );
 }

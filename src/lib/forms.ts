@@ -49,11 +49,13 @@ export const profileSchemas = {
 };
 
 const credentials = { email, password: z.string("password").min(8, "password").max(72, "password") };
-export const signupSchema = z.discriminatedUnion("role", [
-  z.object({ role: z.literal("teacher"), ...credentials, ...teacherFields }),
-  z.object({ role: z.literal("student"), ...credentials, ...studentFields }),
-  z.object({ role: z.literal("business"), ...credentials, ...businessFields }),
+/** Google already supplies the email, and there is no password. */
+export const googleSignupSchema = z.discriminatedUnion("role", [
+  z.object({ role: z.literal("teacher"), ...teacherFields }),
+  z.object({ role: z.literal("student"), ...studentFields }),
+  z.object({ role: z.literal("business"), ...businessFields }),
 ]);
+export const signupSchema = googleSignupSchema.and(z.object(credentials));
 export const loginSchema = z.object({ email, password: z.string("password").min(1, "password") });
 
 export const applicationSchema = z.object({
