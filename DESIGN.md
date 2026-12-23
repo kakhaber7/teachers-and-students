@@ -223,7 +223,7 @@ Both families cover Latin and Georgian, so the two languages share one voice. Nu
 ### Hierarchy
 - **Display** (600, 4.5rem desktop / 2.5rem phone, line-height 1.1, -0.01em, balanced): The home page title only.
 - **Headline** (600, 3rem desktop / 2.25rem phone, line-height 1.2, -0.01em, balanced): Every page `h1`.
-- **Title** (700, 1.25rem, leading snug): `h2` section titles, card titles. The wordmark is larger (1.375rem on phones, 1.5rem up), and home subject headings are 1.5rem to 1.875rem in the subject colour.
+- **Title** (700, 1.25rem, leading snug): `h2` section titles, card titles. The wordmark is larger (1.375rem on phones, 1.5rem up).
 - **Lead** (400, 1.125rem): The home intro and a class's goal (semibold there), max 42rem measure.
 - **Body** (400, 0.875rem): Card text, buttons (600), nav links (600). Inputs use 1rem on phones to stop zoom.
 - **Label** (600, 0.75rem): Status pills, badges, sponsor lines; tab bar labels at 11px.

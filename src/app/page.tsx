@@ -1,20 +1,15 @@
 import Link from "next/link";
-import { ClassCard, enamel, priceLabel, SubjectMark } from "@/components/ui";
+import { enamel, priceLabel, SubjectMark } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth";
 import { formatDate, isPast } from "@/lib/dates";
 import { listClasses } from "@/lib/db";
 import { getI18n } from "@/lib/i18n";
 import { SUBJECTS } from "@/lib/types";
 
-/** The table is a first look; every class is listed under its subject below it. */
-const TABLE_ROWS = 5;
-
 export default async function HomePage() {
-  const [{ t, locale }, user, all] = await Promise.all([
-    getI18n(), getCurrentUser(), listClasses(),
+  const [{ t, locale }, user, open] = await Promise.all([
+    getI18n(), getCurrentUser(), listClasses({ available: true }),
   ]);
-  const current = all.filter((view) => !view.isEnded);
-  const open = current.filter((view) => !view.isFull).slice(0, TABLE_ROWS);
   const audiences = [
     [t.home.studentTitle, t.home.studentText],
     [t.home.teacherTitle, t.home.teacherText],
@@ -47,7 +42,7 @@ export default async function HomePage() {
           {SUBJECTS.map((subject) => (
             <li key={subject} style={enamel(subject)}>
               <Link
-                href={`#${subject}`}
+                href={`/classes?subject=${subject}`}
                 className="flex min-h-10 items-center gap-2 rounded-full border border-line bg-white px-3.5 text-sm font-semibold transition-colors hover:border-(--c) hover:text-(--c)"
               >
                 <span aria-hidden className="cell cell-fired" />
@@ -58,12 +53,14 @@ export default async function HomePage() {
         </ul>
       </nav>
 
-      {open.length > 0 && (
       <section className="mt-10" aria-labelledby="open-classes">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <h2 id="open-classes">{t.home.open}</h2>
           <Link href="/classes" className="link text-sm">{t.home.allClasses}</Link>
         </div>
+        {open.length === 0 ? (
+          <p className="empty">{t.home.noOpen}</p>
+        ) : (
         <div className="overflow-hidden rounded-xl border border-line bg-white">
           <table className="w-full border-collapse text-sm">
             <thead className="bg-tint">
@@ -103,43 +100,8 @@ export default async function HomePage() {
             </tbody>
           </table>
         </div>
+        )}
       </section>
-      )}
-
-      <div className="mt-14 border-b border-line">
-        {SUBJECTS.map((subject) => {
-          const views = current.filter((view) => view.teacher.subject === subject);
-          return (
-            <section
-              key={subject}
-              id={subject}
-              aria-labelledby={`${subject}-title`}
-              style={enamel(subject)}
-              className="grid gap-x-10 gap-y-5 border-t border-line py-8 sm:py-10 lg:grid-cols-[17rem_1fr]"
-            >
-              <div className="self-start lg:sticky lg:top-8">
-                <h2 id={`${subject}-title`} className="flex items-center gap-3 text-2xl text-(--c) sm:text-3xl">
-                  <span aria-hidden className="cell cell-fired size-5" />
-                  {t.subjects[subject]}
-                </h2>
-                {views.length > 0 && (
-                  <p className="mt-2 text-sm text-muted">{t.teacher.classCount(views.length)}</p>
-                )}
-              </div>
-              {views.length > 0 ? (
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {views.map((view) => <ClassCard key={view.cls.id} view={view} t={t} locale={locale} />)}
-                </div>
-              ) : (
-                <p className="flex flex-wrap items-center gap-x-5 gap-y-2 text-muted">
-                  {t.home.noGroups}
-                  {!user && <Link href="/signup?role=teacher" className="link text-sm">{t.home.teachSubject}</Link>}
-                </p>
-              )}
-            </section>
-          );
-        })}
-      </div>
     </>
   );
 }

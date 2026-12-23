@@ -31,8 +31,7 @@ export const en = {
     businessText: "Sponsor a teacher. Your company name appears on their profile and classes.",
     tableClass: "Class",
     tableFree: "Free places",
-    noGroups: "No classes in this subject yet.",
-    teachSubject: "Teach this subject",
+    noOpen: "No classes have free places yet. Teachers can sign up and publish the first one.",
   },
   subjects: {
     math: "Maths",
